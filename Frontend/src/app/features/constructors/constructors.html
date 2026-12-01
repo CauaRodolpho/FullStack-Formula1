@@ -47,6 +47,7 @@
             <button
               type="button"
               class="standing-entry"
+              [style.--team-color]="team.color"
               (click)="selectTeam(team.teamId)"
               [attr.aria-pressed]="selectedTeam()?.teamId === team.teamId"
               [attr.aria-label]="

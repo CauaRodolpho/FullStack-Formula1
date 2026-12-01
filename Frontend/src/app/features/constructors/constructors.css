@@ -4,6 +4,34 @@
   margin: 0 24px 20px auto;
 }
 
+/* Misturar com branco mantém as cores escuras das equipes legíveis no painel. */
+.standing-name,
+.profile-name {
+  color: #f2f5fa;
+}
+
+@supports (background-clip: text) and (color: color-mix(in srgb, red, white)) {
+  .standing-name,
+  .profile-name {
+    background: linear-gradient(
+      110deg,
+      color-mix(in srgb, var(--team-color) 40%, white),
+      color-mix(in srgb, var(--team-color) 65%, white)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .standing-name,
+  .profile-name {
+    background: none;
+    color: CanvasText;
+  }
+}
+
 .team-car {
   min-height: 280px;
   display: flex;

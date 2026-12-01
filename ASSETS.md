@@ -4,6 +4,7 @@ Os carros e logos das 11 equipes de 2026 foram obtidos da [página oficial de eq
 
 - `Frontend/public/cars`: carros em WebP, com largura de até 1200 pixels.
 - `Frontend/public/teams`: logos em WebP, com largura de até 200 pixels.
+- Logos atualizados em 01/12/2026 para as versões coloridas oficiais, sem filtros de recoloração.
 - `Frontend/public/asset-sources.json`: relação exata entre equipe, arquivo local, página de origem e URL usada no download.
 - `Frontend/public/circuits`: traçados dos 23 circuitos do calendário consultado.
 - `Frontend/public/circuit-sources.json`: origem dos traçados e páginas usadas para consultar extensão, voltas e recorde publicado.
