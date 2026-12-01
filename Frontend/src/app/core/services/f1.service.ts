@@ -15,7 +15,7 @@ import {
 })
 export class F1Service {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3333/api/v1';
+  private apiUrl = '/api/v1';
 
   getDashboard(season = 'current'): Observable<DashboardData> {
     return this.http
