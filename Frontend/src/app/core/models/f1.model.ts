@@ -35,13 +35,6 @@ export interface ConstructorStanding {
   principal: string;
   worldTitles: number;
   carImage: string;
-  metrics: {
-    aero: number;
-    powerUnit: number;
-    strategy: number;
-    pitStops: number;
-    reliability: number;
-  };
   wins: number;
   points: number;
   drivers: {

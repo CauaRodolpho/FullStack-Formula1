@@ -12,6 +12,6 @@ Os carros e logos das 11 equipes de 2026 foram obtidos da [página oficial de eq
 - Retratos dos pilotos continuam sendo fornecidos pela OpenF1 por meio da API do projeto.
 - `images/f1-logo.png` e `images/Perfil.png` já existiam no projeto antes desta etapa.
 
-Os nomes locais seguem os identificadores da Jolpica, como `red_bull`, `aston_martin` e `rb`. O registro `team-assets.ts` restringe a seleção aos arquivos disponíveis. Equipes desconhecidas e falhas de carregamento exibem uma alternativa textual.
+Os nomes locais seguem os identificadores da Jolpica, como `red_bull`, `aston_martin` e `rb`. O catálogo em `Backend/src/config/seasons/2026` fornece as URLs pela API própria; o Angular não mantém outra lista local. Equipes desconhecidas e falhas de carregamento exibem uma alternativa textual.
 
 As imagens representam a temporada 2026. Não devem ser reutilizadas automaticamente para representar carros de temporadas históricas. Marcas e imagens pertencem aos respectivos titulares; este projeto é uma demonstração independente.

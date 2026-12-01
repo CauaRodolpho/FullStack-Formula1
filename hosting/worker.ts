@@ -24,7 +24,9 @@ async function serveApi(url: URL): Promise<Response> {
   const catalogMatch = /^(teams|circuits)(?:\/([^/]+))?$/.exec(endpoint);
 
   if (catalogMatch) {
-    return Response.json(getCatalog(catalogMatch[1], catalogMatch[2]));
+    return Response.json(
+      getCatalog(catalogMatch[1], catalogMatch[2], url.searchParams.get('season') ?? undefined),
+    );
   }
 
   if (endpoint === 'health') {

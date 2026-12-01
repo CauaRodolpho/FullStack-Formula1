@@ -1,10 +1,10 @@
 <div class="feature-page races-page">
-  @if (catalog.error()) {
+  @if (catalog.circuitsError()) {
     <p
       class="source-note"
       role="status"
     >
-      {{ catalog.error() }}
+      {{ catalog.circuitsError() }}
     </p>
   }
   <div class="paddock-heading">

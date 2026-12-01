@@ -29,3 +29,19 @@ test('circuit catalog contains track details and rejects unknown or prototype ID
     );
   }
 });
+
+test('catalog selects a registered season without silently reusing another year', () => {
+  assert.equal(getCatalog('teams', undefined, '2026').meta.season, '2026');
+  assert.equal(getCatalog('circuits', 'interlagos', '2026').meta.season, '2026');
+  assert.throws(
+    () => getCatalog('teams', undefined, '2027'),
+    (error) => error.statusCode === 404,
+  );
+
+  for (const season of ['current', '26', '__proto__']) {
+    assert.throws(
+      () => getCatalog('circuits', undefined, season),
+      (error) => error.statusCode === 400,
+    );
+  }
+});

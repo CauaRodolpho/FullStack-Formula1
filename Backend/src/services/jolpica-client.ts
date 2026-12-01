@@ -4,19 +4,18 @@ import { AppError } from '../middlewares/error.middleware';
 class JolpicaClient {
   private readonly pending = new Map<string, Promise<unknown>>();
 
-  async get<T>(path: string): Promise<T> {
+  async get<T>(path: string, parse: (value: unknown) => T): Promise<T> {
     const existingRequest = this.pending.get(path);
 
     if (existingRequest) {
-      return existingRequest as Promise<T>;
+      return parse(await existingRequest);
     }
 
     const request = this.request(path);
     this.pending.set(path, request);
 
     try {
-      // O formato é descrito pelos tipos do provedor e validado nos mapeadores de domínio.
-      return (await request) as T;
+      return parse(await request);
     } finally {
       this.pending.delete(path);
     }

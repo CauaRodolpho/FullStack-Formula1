@@ -89,7 +89,11 @@ As rotas Angular carregam sob demanda. As páginas consomem DTOs normalizados pe
 
 `GET /api/v1/teams`, `/teams/:id`, `/circuits` e `/circuits/:id` expõem o cadastro editorial de 2026. Exemplos: `/api/v1/teams/ferrari` e `/api/v1/circuits/interlagos`. IDs desconhecidos retornam 404 JSON.
 
+O catálogo aceita `?season=2026`. O padrão é explicitamente 2026; um ano ainda não cadastrado retorna 404, e uma temporada inválida retorna 400. Para adicionar outro ano, cadastre os dados em `Backend/src/config/seasons/<ano>` e registre-os em `seasons/index.ts`. O calendário avançar de ano não altera a temporada do catálogo automaticamente.
+
 O Angular consulta esse catálogo para obter logos, carros e detalhes dos circuitos. Os arquivos de imagem continuam estáticos; o JSON retorna suas URLs. Os cadastros ficam em `Backend/src/config`, sem banco de dados ou CRUD público. As respostas identificam a origem como `apexmetrics-editorial` e a temporada, separadas das classificações e resultados consultados nas fontes externas Jolpica/OpenF1. Não se trata de uma API oficial da Formula 1.
+
+Equipes e circuitos carregam independentemente: a falha de uma consulta não apaga a outra, e a nova tentativa solicita apenas o catálogo pendente. Jolpica e OpenF1 possuem clientes separados. As respostas externas são verificadas em execução nos campos consumidos, incluindo estrutura, números finitos, datas e URLs HTTPS das fotos. Formatos inválidos da Jolpica geram erro 502; fotos inválidas são descartadas sem bloquear a classificação. Os contratos não incluem índices fictícios de desempenho.
 
 `GET /api/v1/health`, `/dashboard`, `/drivers`, `/constructors`, `/races`, `/statistics`, `/history`.
 

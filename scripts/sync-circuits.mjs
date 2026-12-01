@@ -75,17 +75,8 @@ for (const [slug, circuitId] of Object.entries(circuitIds)) {
   }
 }
 
-const typeDefinition = `export interface CircuitDetails {
-  image: string;
-  length: string | null;
-  laps: string | null;
-  lapRecord: string | null;
-  source: string;
-}
-`;
-
 await writeFile(
-  'Backend/src/config/circuits.config.ts',
-  `${typeDefinition}\nexport const CIRCUITS: Record<string, CircuitDetails> = ${JSON.stringify(circuits, null, 2)};\n`,
+  'Backend/src/config/seasons/2026/circuits.ts',
+  `import type { CircuitDetails } from '../../circuits.config';\n\nexport const CIRCUITS_2026: Record<string, CircuitDetails> = ${JSON.stringify(circuits, null, 2)};\n`,
 );
 await writeFile('Frontend/public/circuit-sources.json', JSON.stringify(sources, null, 2));

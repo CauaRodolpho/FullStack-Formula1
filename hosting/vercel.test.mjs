@@ -23,6 +23,19 @@ test('Vercel entry serves the existing API with JSON errors and season validatio
     const missing = await fetch(`${origin}/api/v1/missing`);
     assert.equal(missing.status, 404);
     assert.match(missing.headers.get('content-type'), /application\/json/);
+
+    const catalog = await fetch(`${origin}/api/v1/teams/ferrari?season=2026`);
+    assert.equal(catalog.status, 200);
+    const team = await catalog.json();
+    assert.equal(team.meta.season, '2026');
+    assert.equal(team.data.metrics, undefined);
+
+    const nextSeason = await fetch(`${origin}/api/v1/circuits?season=2027`);
+    assert.equal(nextSeason.status, 404);
+    const invalidCatalogSeason = await fetch(`${origin}/api/v1/teams?season=current`);
+    assert.equal(invalidCatalogSeason.status, 400);
+    const multipleSeasons = await fetch(`${origin}/api/v1/teams?season=2026&season=2027`);
+    assert.equal(multipleSeasons.status, 400);
   } finally {
     await new Promise((resolve, reject) => {
       server.close((error) => {

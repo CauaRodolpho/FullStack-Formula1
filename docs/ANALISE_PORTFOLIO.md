@@ -37,7 +37,7 @@ O backend funciona como camada intermediária: consulta Jolpica/OpenF1, organiza
 - O histórico completo exige múltiplas consultas, podendo demorar no primeiro acesso.
 - A renderização Vercel é no cliente. O HTML inicial não contém os dados dos pilotos; SEO completo exigiria uma decisão específica sobre pré-renderização/SSR.
 - Metadados e imagens das equipes de 2026 precisam de revisão por temporada. Os direitos dos assets devem ser avaliados para divulgação pública.
-- A validação dos dados externos é parcial: DTOs tipam o contrato, mas não substituem validação completa de JSON em tempo de execução.
+- Clientes próprios verificam os campos externos consumidos em tempo de execução; mudanças futuras no formato dos provedores exigem revisão desses validadores.
 - Ainda não há uma suíte completa de ponta a ponta, monitoramento de produção ou auditoria formal de acessibilidade.
 
 Não é necessário implementar todos esses recursos para apresentar o projeto como júnior. É mais importante conhecer as limitações e conseguir justificar as escolhas atuais.

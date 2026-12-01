@@ -3,6 +3,7 @@ import { HistoryDTO, SourceResultRace, SourceResultsResponse } from '../types/hi
 import { cacheService } from './cache.service';
 import { aggregateHistory } from './history-aggregation';
 import { jolpicaClient } from './jolpica-client';
+import { parseResults } from './jolpica-validation';
 
 class HistoryService {
   private readonly pending = new Map<string, Promise<HistoryDTO>>();
@@ -51,6 +52,7 @@ class HistoryService {
     while (offset < total) {
       const response = await jolpicaClient.get<SourceResultsResponse>(
         `/${season}/${kind}/?limit=100&offset=${offset}`,
+        parseResults,
       );
       total = Number(response.MRData.total);
       const pageSize = Number(response.MRData.limit);

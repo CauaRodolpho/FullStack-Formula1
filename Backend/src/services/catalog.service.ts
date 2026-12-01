@@ -1,35 +1,39 @@
-import { CIRCUITS } from '../config/circuits.config';
-import { TEAMS_METADATA } from '../config/teams.config';
+import { DEFAULT_CATALOG_SEASON, SEASON_CATALOGS, SeasonCatalog } from '../config/seasons';
 import { AppError } from '../middlewares/error.middleware';
 
-const season = '2026';
-
-function listTeams() {
-  // Sauber permanece no cadastro antigo para compatibilidade histórica, fora do grid de 2026.
-  return Object.entries(TEAMS_METADATA)
-    .filter(([id]) => id !== 'sauber')
-    .map(([id, metadata]) => ({
-      id,
-      color: metadata.color,
-      base: metadata.base,
-      chassis: metadata.chassis,
-      powerUnit: metadata.powerUnit,
-      principal: metadata.principal,
-      worldTitles: metadata.worldTitles,
-      logo: `/teams/${id}.webp`,
-      car: metadata.carImage,
-    }));
+function listTeams(catalog: SeasonCatalog) {
+  return Object.entries(catalog.teams).map(([id, metadata]) => ({
+    id,
+    color: metadata.color,
+    base: metadata.base,
+    chassis: metadata.chassis,
+    powerUnit: metadata.powerUnit,
+    principal: metadata.principal,
+    worldTitles: metadata.worldTitles,
+    logo: `/teams/${id}.webp`,
+    car: metadata.carImage,
+  }));
 }
 
-function listCircuits() {
-  return Object.entries(CIRCUITS).map(([id, details]) => ({ id, ...details }));
+function listCircuits(catalog: SeasonCatalog) {
+  return Object.entries(catalog.circuits).map(([id, details]) => ({ id, ...details }));
 }
 
-export function getCatalog(resource: string, id?: string) {
+export function getCatalog(resource: string, id?: string, season = DEFAULT_CATALOG_SEASON) {
   if (!['teams', 'circuits'].includes(resource)) {
     throw new AppError('Catálogo não encontrado.', 404);
   }
-  const entries = resource === 'teams' ? listTeams() : listCircuits();
+  if (!/^[12]\d{3}$/.test(season)) {
+    throw new AppError('Temporada inválida. Use um ano com quatro dígitos.', 400);
+  }
+
+  const catalog = Object.hasOwn(SEASON_CATALOGS, season) ? SEASON_CATALOGS[season] : undefined;
+
+  if (!catalog) {
+    throw new AppError(`Catálogo da temporada ${season} não disponível.`, 404);
+  }
+
+  const entries = resource === 'teams' ? listTeams(catalog) : listCircuits(catalog);
   const data = id ? entries.find((entry) => entry.id === id) : entries;
 
   if (!data) {
@@ -41,7 +45,7 @@ export function getCatalog(resource: string, id?: string) {
     meta: {
       season,
       source: 'apexmetrics-editorial',
-      description: 'Cadastro próprio de 2026; não representa dados ao vivo.',
+      description: `Cadastro próprio de ${season}; não representa dados ao vivo.`,
     },
   };
 }
