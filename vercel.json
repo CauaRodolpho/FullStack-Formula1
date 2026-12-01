@@ -14,7 +14,7 @@
       "root": "Backend",
       "framework": "express",
       "entrypoint": "src/app.ts",
-      "buildCommand": ""
+      "buildCommand": "node --version"
     }
   },
   "rewrites": [
@@ -22,3 +22,4 @@
     { "source": "/(.*)", "destination": { "service": "frontend" } }
   ]
 }
+
