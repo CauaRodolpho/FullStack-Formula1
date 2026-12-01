@@ -5,6 +5,7 @@ import { getConstructors } from '../controllers/constructors.controller';
 import { getRaces } from '../controllers/races.controller';
 import { getStatistics } from '../controllers/statistics.controller';
 import { getHistory } from '../controllers/history.controller';
+import { getCatalogResource } from '../controllers/catalog.controller';
 
 const router = Router();
 
@@ -20,6 +21,10 @@ router.get('/', (_req, res) => {
       '/races',
       '/statistics',
       '/history',
+      '/teams',
+      '/teams/:id',
+      '/circuits',
+      '/circuits/:id',
     ],
   });
 });
@@ -38,5 +43,6 @@ router.get('/constructors', getConstructors);
 router.get('/races', getRaces);
 router.get('/statistics', getStatistics);
 router.get('/history', getHistory);
+router.get(['/teams', '/teams/:id', '/circuits', '/circuits/:id'], getCatalogResource);
 
 export { router };

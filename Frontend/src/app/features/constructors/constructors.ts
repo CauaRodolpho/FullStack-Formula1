@@ -2,7 +2,7 @@ import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConstructorStanding } from '../../core/models/f1.model';
-import { getTeamAsset } from '../../core/models/team-assets';
+import { CatalogService } from '../../core/services/catalog.service';
 import { F1Service } from '../../core/services/f1.service';
 import { TeamLogo } from '../../shared/components/team-logo/team-logo';
 
@@ -18,6 +18,7 @@ export class Constructors implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  readonly catalog = inject(CatalogService);
 
   readonly constructors = signal<ConstructorStanding[]>([]);
   readonly selectedTeamId = signal<string | null>(null);
@@ -36,7 +37,7 @@ export class Constructors implements OnInit {
   readonly carImage = computed(() => {
     const team = this.selectedTeam();
 
-    return team ? getTeamAsset(team.teamId, 'car') : null;
+    return this.catalog.teams().find((entry) => entry.id === team?.teamId)?.car ?? null;
   });
 
   readonly leaderGap = computed(() => {
@@ -64,6 +65,7 @@ export class Constructors implements OnInit {
   }
 
   loadConstructors(): void {
+    this.catalog.load();
     this.loading.set(true);
     this.error.set(null);
 

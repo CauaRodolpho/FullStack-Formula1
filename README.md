@@ -85,6 +85,12 @@ As rotas Angular carregam sob demanda. As páginas consomem DTOs normalizados pe
 
 ## API
 
+### Catálogo próprio
+
+`GET /api/v1/teams`, `/teams/:id`, `/circuits` e `/circuits/:id` expõem o cadastro editorial de 2026. Exemplos: `/api/v1/teams/ferrari` e `/api/v1/circuits/interlagos`. IDs desconhecidos retornam 404 JSON.
+
+O Angular consulta esse catálogo para obter logos, carros e detalhes dos circuitos. Os arquivos de imagem continuam estáticos; o JSON retorna suas URLs. Os cadastros ficam em `Backend/src/config`, sem banco de dados ou CRUD público. As respostas identificam a origem como `apexmetrics-editorial` e a temporada, separadas das classificações e resultados consultados nas fontes externas Jolpica/OpenF1. Não se trata de uma API oficial da Formula 1.
+
 `GET /api/v1/health`, `/dashboard`, `/drivers`, `/constructors`, `/races`, `/statistics`, `/history`.
 
 As rotas de dados aceitam `?season=current` ou um ano com quatro dígitos. Respostas incluem `data` e `meta` com temporada, indicação de cache, timestamp de geração (`updatedAt`) e horário da resposta (`servedAt`). O health verifica o processo local, não a disponibilidade dos provedores.

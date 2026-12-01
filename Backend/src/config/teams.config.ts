@@ -15,7 +15,7 @@ export interface TeamMetadata {
   };
 }
 
-const TEAMS_METADATA: Record<string, TeamMetadata> = {
+export const TEAMS_METADATA: Record<string, TeamMetadata> = {
   red_bull: {
     color: '#3671C6',
     base: 'Milton Keynes, UK',

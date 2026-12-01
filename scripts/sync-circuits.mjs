@@ -85,7 +85,7 @@ const typeDefinition = `export interface CircuitDetails {
 `;
 
 await writeFile(
-  'Frontend/src/app/core/models/circuits.ts',
+  'Backend/src/config/circuits.config.ts',
   `${typeDefinition}\nexport const CIRCUITS: Record<string, CircuitDetails> = ${JSON.stringify(circuits, null, 2)};\n`,
 );
 await writeFile('Frontend/public/circuit-sources.json', JSON.stringify(sources, null, 2));

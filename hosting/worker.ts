@@ -3,6 +3,7 @@ import { AppError } from '../Backend/src/middlewares/error.middleware';
 import { cacheService } from '../Backend/src/services/cache.service';
 import { f1Service } from '../Backend/src/services/f1.service';
 import { historyService } from '../Backend/src/services/history.service';
+import { getCatalog } from '../Backend/src/services/catalog.service';
 
 interface EmbeddedAsset {
   body: string;
@@ -20,6 +21,11 @@ const dataLoaders = {
 
 async function serveApi(url: URL): Promise<Response> {
   const endpoint = url.pathname.slice('/api/v1/'.length);
+  const catalogMatch = /^(teams|circuits)(?:\/([^/]+))?$/.exec(endpoint);
+
+  if (catalogMatch) {
+    return Response.json(getCatalog(catalogMatch[1], catalogMatch[2]));
+  }
 
   if (endpoint === 'health') {
     return Response.json({

@@ -1,4 +1,12 @@
 <div class="feature-page constructors-page">
+  @if (catalog.error()) {
+    <p
+      class="source-note"
+      role="status"
+    >
+      {{ catalog.error() }}
+    </p>
+  }
   <div class="paddock-heading">
     <div>
       <p class="eyebrow">ApexMetrics / Equipes</p>

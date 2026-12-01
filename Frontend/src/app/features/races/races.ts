@@ -1,7 +1,7 @@
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CIRCUITS } from '../../core/models/circuits';
+import { CatalogService } from '../../core/services/catalog.service';
 import { Race } from '../../core/models/f1.model';
 import { F1Service } from '../../core/services/f1.service';
 import { PreferencesService } from '../../core/services/preferences.service';
@@ -20,6 +20,7 @@ export class Races implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly clock = inject(RaceClock);
   readonly preferences = inject(PreferencesService);
+  readonly catalog = inject(CatalogService);
 
   readonly races = signal<Race[]>([]);
   readonly selectedRound = signal<number | null>(null);
@@ -34,7 +35,11 @@ export class Races implements OnInit {
       null
     );
   });
-  readonly circuit = computed(() => CIRCUITS[this.selectedRace()?.circuitId ?? ''] ?? null);
+  readonly circuit = computed(
+    () =>
+      this.catalog.circuits().find((circuit) => circuit.id === this.selectedRace()?.circuitId) ??
+      null,
+  );
   readonly countdown = computed(() => raceCountdown(this.selectedRace(), this.clock.now()));
 
   constructor() {
@@ -49,6 +54,7 @@ export class Races implements OnInit {
   }
 
   loadRaces(): void {
+    this.catalog.load();
     this.loading.set(true);
     this.error.set(null);
     this.f1Service
