@@ -17,11 +17,17 @@ interface ServiceResult<T> {
 
 class F1Service {
   private async fetchFromJolpica(path: string): Promise<any> {
-    const response = await fetch(`${env.f1ApiBaseUrl}${path}`);
+    const response = await fetch(`${env.f1ApiBaseUrl}${path}`, {
+      headers: {
+        "User-Agent":
+          "ApexMetrics-F1/1.0.0 (+https://github.com/CauaRodolpho/FullStack-Formula1)",
+        Accept: "application/json",
+      },
+    });
 
     if (!response.ok) {
       throw new AppError(
-        `Jolpica API error: ${response.statusText}`,
+        `Jolpica API error: HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ""}`,
         response.status,
       );
     }
