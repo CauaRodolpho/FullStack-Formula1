@@ -1,0 +1,130 @@
+<figure>
+  <figcaption class="chart-legend">
+    @for (line of lines(); track line.id) {
+      <span
+        ><i
+          [style.background]="line.color"
+          aria-hidden="true"
+        ></i
+        >{{ line.name }}</span
+      >
+    }
+  </figcaption>
+  @if (rounds().length) {
+    <div
+      class="chart-plot"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="title() + ' — gráfico com rolagem horizontal'"
+    >
+      <svg
+        viewBox="0 0 650 295"
+        role="img"
+        [attr.aria-label]="title()"
+      >
+        <text
+          x="10"
+          y="14"
+        >
+          Pontos
+        </text>
+        @for (tick of ticks(); track $index) {
+          <line
+            x1="52"
+            x2="618"
+            [attr.y1]="tick.y"
+            [attr.y2]="tick.y"
+            class="chart-grid"
+          />
+          <text
+            x="42"
+            [attr.y]="tick.y + 4"
+            text-anchor="end"
+          >
+            {{ tick.value }}
+          </text>
+        }
+        @for (line of lines(); track line.id) {
+          <polyline
+            [attr.points]="line.path"
+            fill="none"
+            [attr.stroke]="line.color"
+            stroke-width="2.5"
+            [attr.stroke-dasharray]="line.dash"
+          />
+          @for (point of line.coordinates; track $index) {
+            <circle
+              [attr.cx]="point.x"
+              [attr.cy]="point.y"
+              r="3"
+              [attr.fill]="line.color"
+            >
+              <title>{{ point.label }}</title>
+            </circle>
+          }
+        }
+        @for (label of labels(); track label.round) {
+          @if (label.visible) {
+            <text
+              [attr.x]="label.x"
+              y="272"
+              text-anchor="middle"
+            >
+              R{{ label.round }}
+            </text>
+          }
+        }
+        <text
+          x="325"
+          y="292"
+          text-anchor="middle"
+        >
+          Etapas do campeonato
+        </text>
+      </svg>
+    </div>
+    <p class="chart-hint">Deslize o gráfico ou consulte a tabela abaixo.</p>
+    <details class="chart-data">
+      <summary>Consultar os dados do gráfico</summary>
+      <div
+        class="chart-table"
+        role="region"
+        tabindex="0"
+        aria-label="Tabela de pontos por etapa"
+      >
+        <table>
+          <caption>
+            {{
+              title()
+            }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Piloto ou equipe</th>
+              @for (round of rounds(); track round.round) {
+                <th
+                  scope="col"
+                  [title]="round.raceName"
+                >
+                  R{{ round.round }}
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (line of series(); track line.id) {
+              <tr>
+                <th scope="row">{{ line.name }}</th>
+                @for (points of line.points; track $index) {
+                  <td>{{ points }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+  } @else {
+    <p class="source-note">Ainda não há resultados publicados para esta temporada.</p>
+  }
+</figure>

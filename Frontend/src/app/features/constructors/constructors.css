@@ -1,0 +1,118 @@
+.profile-logo {
+  width: 100px;
+  height: 56px;
+  margin: 0 24px 20px auto;
+}
+
+.team-car {
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 16px;
+}
+
+.team-car img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 14px #0008);
+}
+
+.team-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #50607088;
+  background: #202630ee;
+  padding: 8px 22px;
+}
+
+.team-specs > div {
+  padding: 12px 6px;
+}
+
+.team-specs dt {
+  text-transform: uppercase;
+  color: #a8b7c8;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+.team-specs dd {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.team-drivers {
+  display: grid;
+  gap: 18px;
+}
+
+.team-driver {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.team-driver strong {
+  font-size: 0.9rem;
+}
+
+.team-driver span {
+  display: block;
+  color: #a1b2c6;
+  font-size: 0.7rem;
+  margin-top: 4px;
+}
+
+.team-driver b {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.team-driver small {
+  font-size: 0.6rem;
+  color: #a1b2c6;
+}
+
+.points-orbit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 215px;
+  height: 215px;
+  margin: 0 auto 28px;
+  border-radius: 50%;
+  border: 1px solid #60728488;
+  box-shadow:
+    inset 0 0 0 10px #161e2b,
+    inset 0 0 0 11px var(--team-color);
+  background: radial-gradient(ellipse, #3e526444, transparent 70%);
+}
+
+.points-orbit > strong {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.points-orbit small {
+  font-size: 1.5rem;
+  color: var(--team-color);
+}
+
+.points-orbit > span:last-child {
+  font-size: 0.8rem;
+  color: #b6c6d7;
+}
+
+@media (max-width: 767px) {
+  .team-car {
+    min-height: 210px;
+  }
+}

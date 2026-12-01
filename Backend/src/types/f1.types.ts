@@ -45,6 +45,7 @@ export interface ConstructorStandingDTO {
 }
 
 export interface RaceDTO {
+  sessions: { name: string; date: string; time: string | null }[];
   round: number;
   raceName: string;
   circuitId: string;
@@ -53,10 +54,11 @@ export interface RaceDTO {
   country: string;
   date: string;
   time: string | null;
-  status: "completed" | "next" | "upcoming";
+  status: 'completed' | 'next' | 'upcoming';
 }
 
 export interface DashboardDTO {
+  unavailable: string[];
   driverLeader: DriverStandingDTO | null;
   constructorLeader: ConstructorStandingDTO | null;
   nextRace: RaceDTO | null;

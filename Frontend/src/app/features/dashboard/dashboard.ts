@@ -1,78 +1,60 @@
-import {
-  Component,
-  DestroyRef,
-  OnInit,
-  afterNextRender,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import { F1Service } from '../../core/services/f1.service';
+import { DatePipe } from '@angular/common';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { DashboardData } from '../../core/models/f1.model';
+import { F1Service } from '../../core/services/f1.service';
+import { PreferencesService } from '../../core/services/preferences.service';
+import { RaceClock, raceCountdown } from '../../core/services/race-clock.service';
+import { HistoryPanel } from '../../shared/components/history-panel/history-panel';
+import { TeamLogo } from '../../shared/components/team-logo/team-logo';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
+  imports: [DatePipe, RouterLink, HistoryPanel, TeamLogo],
   templateUrl: './dashboard.html',
+  styleUrl: './dashboard.css',
 })
 export class Dashboard implements OnInit {
-  private f1Service = inject(F1Service);
-  private destroyRef = inject(DestroyRef);
-
-  data = signal<DashboardData | null>(null);
-  loading = signal(true);
-  error = signal<string | null>(null);
-  countdown = signal('00:00:00');
-  hideLeaderPhoto = signal(false);
-
-  maxTeamPoints = computed(() => {
-    const list = this.data()?.constructorsTop ?? [];
-    return list.length > 0 ? Math.max(...list.map((t) => t.points), 1) : 1;
-  });
-
-  constructor() {
-    afterNextRender(() => {
-      const timer = setInterval(() => this.updateCountdown(), 1000);
-      this.destroyRef.onDestroy(() => clearInterval(timer));
-    });
-  }
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly clock = inject(RaceClock);
+  readonly preferences = inject(PreferencesService);
+  readonly f1Service = inject(F1Service);
+  readonly data = signal<DashboardData | null>(null);
+  readonly loading = signal(true);
+  readonly error = signal<string | null>(null);
+  readonly hideLeaderPhoto = signal(false);
+  readonly countdown = computed(() =>
+    raceCountdown(this.data()?.nextRace ?? null, this.clock.now()),
+  );
 
   ngOnInit(): void {
-    this.f1Service.getDashboard().subscribe({
-      next: (res) => {
-        this.data.set(res);
-        this.updateCountdown();
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set('Não foi possível conectar ao servidor da API.');
-        this.loading.set(false);
-      },
-    });
+    this.loadDashboard();
   }
 
-  private updateCountdown(): void {
-    const race = this.data()?.nextRace;
-    if (!race) return;
+  loadDashboard(): void {
+    this.loading.set(true);
+    this.error.set(null);
+    this.f1Service
+      .getDashboard()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (data) => {
+          this.data.set(data);
+          this.loading.set(false);
+        },
+        error: () => {
+          this.error.set(
+            'Não foi possível carregar o painel. Verifique a conexão e tente novamente.',
+          );
+          this.loading.set(false);
+        },
+      });
+  }
 
-    const targetIso = `${race.date}T${race.time ?? '17:00:00Z'}`;
-    const diff = new Date(targetIso).getTime() - Date.now();
-
-    if (diff <= 0) {
-      this.countdown.set('LIVE NOW');
-      return;
-    }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / 1000 / 60) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    const pad = (n: number) => String(n).padStart(2, '0');
-    this.countdown.set(
-      days > 0
-        ? `${days}D ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
-        : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`,
-    );
+  pointsPercentage(points: number): number {
+    const leaderPoints = Math.max(this.data()?.constructorsTop[0]?.points ?? 0, 1);
+    return (points / leaderPoints) * 100;
   }
 }

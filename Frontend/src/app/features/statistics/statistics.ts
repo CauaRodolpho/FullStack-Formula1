@@ -1,66 +1,57 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { F1Service } from '../../core/services/f1.service';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { StatisticsData } from '../../core/models/f1.model';
+import { F1Service } from '../../core/services/f1.service';
+import { HistoryPanel } from '../../shared/components/history-panel/history-panel';
 
 @Component({
   selector: 'app-statistics',
   standalone: true,
+  imports: [HistoryPanel],
   templateUrl: './statistics.html',
+  styleUrl: './statistics.css',
 })
 export class Statistics implements OnInit {
-  private f1Service = inject(F1Service);
-
-  stats = signal<StatisticsData | null>(null);
-  loading = signal(true);
-  error = signal<string | null>(null);
-
-  mostWinsDriver = computed(() => {
-    const data = this.stats();
-    return data?.mostWins[0] ?? data?.topDrivers[0] ?? null;
-  });
-
-  fastestLapDriver = computed(() => {
-    const data = this.stats();
-    return data?.topDrivers[1] ?? data?.topDrivers[0] ?? null;
-  });
-
-  pitStopDriver = computed(() => {
-    const data = this.stats();
-    return data?.topDrivers[2] ?? data?.topDrivers[0] ?? null;
-  });
-
-  headToHeadPairs = computed(() => {
-    const teams = this.stats()?.constructorsComparison ?? [];
-    return teams
-      .filter((t) => t.drivers.length >= 2)
-      .slice(0, 5)
-      .map((team) => {
-        const d1 = team.drivers[0];
-        const d2 = team.drivers[1];
-        const total = Math.max(d1.points + d2.points, 1);
-        return {
-          teamName: team.name,
-          teamColor: team.color,
-          d1Name: d1.name,
-          d1Points: d1.points,
-          d1Pct: Math.max(15, Math.round((d1.points / total) * 100)),
-          d2Name: d2.name,
-          d2Points: d2.points,
-          d2Pct: Math.max(15, Math.round((d2.points / total) * 100)),
-        };
-      });
+  private readonly f1Service = inject(F1Service);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly stats = signal<StatisticsData | null>(null);
+  readonly history = this.f1Service.seasonHistory;
+  readonly loading = signal(true);
+  readonly error = signal<string | null>(null);
+  readonly chartView = signal<'drivers' | 'constructors'>('drivers');
+  readonly mostWinsDriver = computed(() => this.stats()?.mostWins[0] ?? null);
+  readonly teammates = computed(() => {
+    return (this.stats()?.constructorsComparison ?? []).slice(0, 5).map((team) => ({
+      name: team.name,
+      color: team.color,
+      drivers: team.drivers,
+      totalPoints: team.drivers.reduce((total, driver) => total + driver.points, 0),
+    }));
   });
 
   ngOnInit(): void {
-    this.f1Service.getStatistics().subscribe({
-      next: (res) => {
-        this.stats.set(res);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set('Erro ao carregar estatísticas da temporada.');
-        this.loading.set(false);
-      },
-    });
+    this.loadStatistics();
+  }
+
+  loadStatistics(): void {
+    this.loading.set(true);
+    this.error.set(null);
+    this.f1Service
+      .getStatistics()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (stats) => {
+          this.stats.set(stats);
+          this.loading.set(false);
+        },
+        error: () => {
+          this.error.set('Não foi possível carregar as estatísticas. Tente novamente.');
+          this.loading.set(false);
+        },
+      });
+  }
+
+  pointsShare(points: number, total: number): number {
+    return total > 0 ? Math.round((points / total) * 100) : 0;
   }
 }

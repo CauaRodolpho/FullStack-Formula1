@@ -1,0 +1,254 @@
+<div class="landing">
+  <a
+    class="skip-link"
+    href="#landing-title"
+    (click)="skipToContent($event)"
+    >Pular para o conteúdo</a
+  >
+  <header class="landing-header">
+    <a
+      class="brand"
+      routerLink="/"
+      aria-label="ApexMetrics, início"
+    >
+      <img
+        src="/images/f1-logo.png"
+        alt=""
+        width="84"
+        height="32"
+      />
+      <span>APEX<span class="brand-light">METRICS</span></span>
+    </a>
+    <nav aria-label="Navegação da apresentação">
+      <a routerLink="/drivers">Classificações</a>
+      <a routerLink="/races">Calendário</a>
+      <a routerLink="/statistics">Estatísticas</a>
+    </nav>
+    <a
+      class="header-cta"
+      routerLink="/dashboard"
+      >Entrar no painel <span aria-hidden="true">↗</span></a
+    >
+  </header>
+
+  <div class="landing-content">
+    <section
+      class="hero"
+      aria-labelledby="landing-title"
+    >
+      <div class="hero-copy">
+        <p class="intro-label"><span aria-hidden="true"></span> DO GRID À ANÁLISE</p>
+        <h1
+          id="landing-title"
+          tabindex="-1"
+        >
+          Explore a Fórmula 1<br />através dos <em>dados.</em>
+        </h1>
+        <p class="hero-description">
+          Cada ponto conta uma história. Acompanhe pilotos, descubra os circuitos e explore a
+          evolução do campeonato em um só lugar.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="primary-action"
+            routerLink="/dashboard"
+            >Explorar o painel <span aria-hidden="true">→</span></a
+          >
+          <a
+            class="secondary-action"
+            [href]="repositoryUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Ver código no GitHub <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <p class="data-caption">
+          <span aria-hidden="true"></span> Dados da temporada · Jolpica F1 &amp; OpenF1
+        </p>
+      </div>
+      <a
+        class="product-preview"
+        routerLink="/dashboard"
+        aria-label="Abrir o painel mostrado na prévia"
+      >
+        <div class="preview-bar">
+          <span><i></i><i></i><i></i></span><span>APEXMETRICS / VISÃO GERAL</span
+          ><span aria-hidden="true">↗</span>
+        </div>
+        <img
+          src="/previews/dashboard.jpg"
+          alt="Prévia do painel ApexMetrics com líderes, classificação de pilotos e pontos das equipes"
+          width="1910"
+          height="855"
+          fetchpriority="high"
+        />
+        <div class="preview-caption">
+          <span>SEU PADDOCK DE DADOS</span
+          ><span>Explore a temporada <b aria-hidden="true">→</b></span>
+        </div>
+      </a>
+    </section>
+
+    <section
+      class="features"
+      aria-labelledby="features-title"
+    >
+      <div class="section-heading">
+        <p class="section-label">UMA NOVA PERSPECTIVA</p>
+        <h2 id="features-title">O campeonato, além da linha de chegada.</h2>
+      </div>
+      <div class="feature-grid">
+        <a
+          class="feature-card"
+          routerLink="/drivers"
+        >
+          <span class="card-index">01 / CLASSIFICAÇÃO <span aria-hidden="true">↗</span></span>
+          <div
+            class="feature-visual ranking-visual"
+            aria-hidden="true"
+          >
+            <span>01 <b>PILOTOS</b><i></i></span><span>02 <b>EQUIPES</b><i></i></span
+            ><span>03 <b>PONTOS</b><i></i></span>
+          </div>
+          <h3>Conheça quem está na disputa.</h3>
+          <p>Classificação, perfis e comparação de pontos entre companheiros de equipe.</p>
+          <span class="card-link">Explorar pilotos <span aria-hidden="true">→</span></span>
+        </a>
+        <a
+          class="feature-card"
+          routerLink="/races"
+        >
+          <span class="card-index">02 / CALENDÁRIO <span aria-hidden="true">↗</span></span>
+          <div
+            class="feature-visual circuit-visual"
+            aria-hidden="true"
+          >
+            <img
+              src="/circuits/interlagos.webp"
+              alt=""
+              width="360"
+              height="200"
+              loading="lazy"
+            /><span>INTERLAGOS / BRASIL</span>
+          </div>
+          <h3>A próxima curva começa aqui.</h3>
+          <p>
+            Traçados dos circuitos, programação das sessões e contagem regressiva para o próximo GP.
+          </p>
+          <span class="card-link">Ver calendário <span aria-hidden="true">→</span></span>
+        </a>
+        <a
+          class="feature-card"
+          routerLink="/statistics"
+        >
+          <span class="card-index">03 / ESTATÍSTICAS <span aria-hidden="true">↗</span></span>
+          <div
+            class="feature-visual analysis-visual"
+            aria-hidden="true"
+          >
+            <span>GP + SPRINT</span><strong>Cada etapa.<br />Uma nova história.</strong
+            ><span class="analysis-rule"></span>
+          </div>
+          <h3>Veja a temporada ganhar forma.</h3>
+          <p>
+            Evolução de pontos com resultados reais de GPs e sprints, gráficos e tabelas acessíveis.
+          </p>
+          <span class="card-link">Analisar resultados <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section
+      class="engineering"
+      aria-labelledby="engineering-title"
+    >
+      <div>
+        <p class="section-label">POR TRÁS DO PAINEL</p>
+        <h2 id="engineering-title">Paixão pelo esporte.<br />Cuidado com a engenharia.</h2>
+        <p>
+          Um projeto full stack de Cauã Rodolpho. Da integração das fontes à experiência no celular,
+          cada camada tem uma responsabilidade clara.
+        </p>
+        <a
+          [href]="repositoryUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Conhecer a arquitetura no GitHub <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <dl class="tech-grid">
+        <div>
+          <dt>
+            <span
+              class="tech-icon angular"
+              aria-hidden="true"
+              >A</span
+            >Angular
+          </dt>
+          <dd>Componentes, Signals e rotas sob demanda.</dd>
+        </div>
+        <div>
+          <dt>
+            <span
+              class="tech-icon node"
+              aria-hidden="true"
+              >JS</span
+            >Node.js + Express
+          </dt>
+          <dd>API, normalização de dados e cache em memória.</dd>
+        </div>
+        <div>
+          <dt>
+            <span
+              class="tech-icon typescript"
+              aria-hidden="true"
+              >TS</span
+            >TypeScript
+          </dt>
+          <dd>Contratos tipados entre interface e backend.</dd>
+        </div>
+        <div>
+          <dt>
+            <span
+              class="tech-icon quality"
+              aria-hidden="true"
+              >✓</span
+            >Qualidade
+          </dt>
+          <dd>Testes automatizados, Prettier e integração contínua.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section
+      class="final-cta"
+      aria-labelledby="final-title"
+    >
+      <div>
+        <p class="section-label">AS LUZES VÃO SE APAGAR.</p>
+        <h2 id="final-title">Entre no seu paddock.</h2>
+      </div>
+      <a
+        class="primary-action"
+        routerLink="/dashboard"
+        >Explorar o painel <span aria-hidden="true">→</span></a
+      >
+    </section>
+    <footer class="landing-footer">
+      <div>
+        <strong>APEXMETRICS</strong>
+        <p>Desenvolvido por Cauã Rodolpho</p>
+      </div>
+      <p>
+        Projeto independente de portfólio.<br />Dados sujeitos à atualização das fontes. Sem
+        telemetria ao vivo.
+      </p>
+      <a
+        [href]="repositoryUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        >GitHub <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+  </div>
+</div>

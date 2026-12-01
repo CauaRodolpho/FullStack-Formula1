@@ -1,0 +1,108 @@
+.settings-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.settings-fields {
+  display: grid;
+  gap: 22px;
+}
+.settings-avatar {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.settings-fields label {
+  display: grid;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #d6e2ef;
+}
+.settings-fields input:not([type='range']):not([type='checkbox']),
+.settings-fields select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #5d6f84;
+  border-radius: 8px;
+  color: #f2f5fa;
+  background: #141e2a;
+  font-size: 0.9rem;
+}
+.settings-fields input[type='range'] {
+  width: 100%;
+  accent-color: #e34236;
+  min-height: 32px;
+}
+.settings-fields .settings-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+.settings-check input {
+  width: 24px;
+  height: 24px;
+  accent-color: #e34236;
+}
+.settings-secondary,
+.settings-primary {
+  padding: 12px 18px;
+  border: 1px solid #5d6f84;
+  border-radius: 8px;
+  min-height: 44px;
+  font-size: 0.9rem;
+}
+.settings-secondary {
+  background: #283647;
+}
+.settings-secondary:hover {
+  background: #34475d;
+}
+.settings-primary {
+  background: #b92520;
+  color: white;
+  border-color: #e04538;
+  font-weight: 700;
+}
+.settings-primary:hover {
+  background: #d73329;
+}
+.settings-save {
+  grid-column: 1 / -1;
+  padding-top: 24px;
+}
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-top: 24px;
+  border-top: 1px solid #4c607588;
+  padding-top: 20px;
+}
+.settings-actions p {
+  color: #82d9b4;
+  font-size: 0.9rem;
+}
+.settings-actions p.save-error {
+  color: #ffaea4;
+}
+.connection-status {
+  padding: 14px;
+  border: 1px solid #586b7f;
+  border-radius: 8px;
+  background: #152b2f;
+  color: #bce8d7;
+}
+@media (max-width: 767px) {
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-save {
+    grid-column: auto;
+  }
+  .settings-actions .settings-primary {
+    width: 100%;
+  }
+}

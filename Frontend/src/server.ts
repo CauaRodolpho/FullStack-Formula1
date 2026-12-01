@@ -12,6 +12,22 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
+// Same-origin API gateway for the deployed SSR server. No client secrets or hostnames.
+app.use('/api/v1', async (req, res) => {
+  try {
+    const origin = process.env['API_ORIGIN'] || 'http://localhost:3333';
+    const response = await fetch(`${origin}/api/v1${req.url}`, {
+      signal: AbortSignal.timeout(15000),
+    });
+    res
+      .status(response.status)
+      .type('application/json')
+      .send(await response.text());
+  } catch {
+    res.status(503).json({ status: 'error', message: 'API temporariamente indisponível.' });
+  }
+});
+
 /**
  * Example Express Rest API endpoints can be defined here.
  * Uncomment and define endpoints as necessary.
@@ -41,9 +57,7 @@ app.use(
 app.use((req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
+    .then((response) => (response ? writeResponseToNodeResponse(response, res) : next()))
     .catch(next);
 });
 

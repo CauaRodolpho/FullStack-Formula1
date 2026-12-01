@@ -1,0 +1,178 @@
+[
+  {
+    "teamId": "alpine",
+    "file": "/cars/alpine.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/alpine/2026alpinecarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/alpine/2026alpinecarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "aston_martin",
+    "file": "/cars/aston_martin.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/astonmartin/2026astonmartincarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/astonmartin/2026astonmartincarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "audi",
+    "file": "/cars/audi.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/audi/2026audicarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/audi/2026audicarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "cadillac",
+    "file": "/cars/cadillac.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/cadillac/2026cadillaccarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/cadillac/2026cadillaccarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "ferrari",
+    "file": "/cars/ferrari.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/ferrari/2026ferraricarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/ferrari/2026ferraricarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "haas",
+    "file": "/cars/haas.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/haasf1team/2026haasf1teamcarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/haasf1team/2026haasf1teamcarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "mclaren",
+    "file": "/cars/mclaren.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/mclaren/2026mclarencarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/mclaren/2026mclarencarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "mercedes",
+    "file": "/cars/mercedes.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/mercedes/2026mercedescarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/mercedes/2026mercedescarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "rb",
+    "file": "/cars/rb.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/racingbulls/2026racingbullscarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/racingbulls/2026racingbullscarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "red_bull",
+    "file": "/cars/red_bull.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/redbullracing/2026redbullracingcarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/redbullracing/2026redbullracingcarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "williams",
+    "file": "/cars/williams.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/williams/2026williamscarright.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_1200/q_auto/d_common:f1:2026:fallback:car:2026fallbackcarright.webp/v1740000001/common/f1/2026/williams/2026williamscarright.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "alpine",
+    "file": "/teams/alpine.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/alpine/2026alpinelogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/alpine/2026alpinelogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "aston_martin",
+    "file": "/teams/aston_martin.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/astonmartin/2026astonmartinlogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/astonmartin/2026astonmartinlogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "audi",
+    "file": "/teams/audi.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/audi/2026audilogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/audi/2026audilogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "cadillac",
+    "file": "/teams/cadillac.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/cadillac/2026cadillaclogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/cadillac/2026cadillaclogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "ferrari",
+    "file": "/teams/ferrari.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/ferrari/2026ferrarilogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/ferrari/2026ferrarilogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "haas",
+    "file": "/teams/haas.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/haasf1team/2026haasf1teamlogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/haasf1team/2026haasf1teamlogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "mclaren",
+    "file": "/teams/mclaren.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/mclaren/2026mclarenlogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/mclaren/2026mclarenlogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "mercedes",
+    "file": "/teams/mercedes.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/mercedes/2026mercedeslogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/mercedes/2026mercedeslogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "rb",
+    "file": "/teams/rb.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/racingbulls/2026racingbullslogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/racingbulls/2026racingbullslogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "red_bull",
+    "file": "/teams/red_bull.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/redbullracing/2026redbullracinglogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/redbullracing/2026redbullracinglogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  },
+  {
+    "teamId": "williams",
+    "file": "/teams/williams.webp",
+    "source": "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/williams/2026williamslogowhite.webp",
+    "download": "https://media.formula1.com/image/upload/c_fit,w_200/q_auto/v1740000001/common/f1/2026/williams/2026williamslogowhite.webp",
+    "page": "https://www.formula1.com/en/teams",
+    "retrievedAt": "2026-11-26"
+  }
+]

@@ -1,0 +1,78 @@
+.statistics-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.chart-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.chart-tabs button {
+  min-height: 42px !important;
+  padding: 8px 18px;
+  border: 1px solid #56667b;
+  border-radius: 7px;
+  font-size: 0.85rem;
+}
+.chart-tabs button[aria-pressed='true'] {
+  background: #7c242c !important;
+  border-color: #e3483f;
+}
+.metric-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.metric-value {
+  display: block;
+  font:
+    900 3.5rem 'Titillium Web',
+    sans-serif;
+  margin: 8px 0;
+}
+.metric-value small {
+  color: #8fa6bd;
+  font-size: 1.5rem;
+}
+.metric-time {
+  display: block;
+  font: 700 2rem var(--font-mono);
+  margin: 16px 0;
+}
+.teammate-group {
+  margin-bottom: 24px;
+}
+.teammate-group h3 {
+  font-size: 0.8rem;
+  color: #b6c8db;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.podium-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid #52657955;
+  font-size: 0.85rem;
+}
+.podium-row:last-of-type {
+  margin-bottom: 16px;
+}
+@media (max-width: 1279px) {
+  .statistics-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .history-section {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  .statistics-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .history-section {
+    grid-column: auto;
+  }
+}

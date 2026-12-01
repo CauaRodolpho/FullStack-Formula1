@@ -54,6 +54,7 @@ export interface ConstructorStanding {
 }
 
 export interface Race {
+  sessions: { name: string; date: string; time: string | null }[];
   round: number;
   raceName: string;
   circuitId: string;
@@ -66,6 +67,7 @@ export interface Race {
 }
 
 export interface DashboardData {
+  unavailable?: string[];
   driverLeader: DriverStanding | null;
   constructorLeader: ConstructorStanding | null;
   nextRace: Race | null;

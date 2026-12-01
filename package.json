@@ -1,0 +1,19 @@
+{
+  "name": "apexmetrics",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build:hosted": "node scripts/build-hosted.mjs",
+    "test:hosted": "node --test hosting/worker.test.mjs",
+    "build:vercel": "npm run build --prefix Backend && npm run build:vercel --prefix Frontend",
+    "test:vercel": "node --test hosting/vercel.test.mjs"
+  },
+  "devDependencies": {
+    "prettier": "3.8.1"
+  }
+}

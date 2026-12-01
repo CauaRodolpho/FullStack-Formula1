@@ -1,10 +1,21 @@
-<div class="flex h-screen w-screen overflow-hidden text-slate-100 select-none">
-  <app-sidebar class="shrink-0 z-20" />
+<div class="flex h-screen w-screen overflow-hidden text-slate-100 app-shell">
+  @if (!isLanding()) {
+    <app-sidebar class="shrink-0 z-20" />
+  }
 
-  <div class="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
-    <app-header class="block w-full sticky top-0 z-10" />
+  <div class="workspace-content flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
+    @if (!isLanding()) {
+      <app-header class="block w-full sticky top-0 z-10" />
+    }
 
-    <main class="flex-1 p-6 lg:p-8">
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="flex-1 page-content"
+      [class.p-5]="!isLanding()"
+      [class.lg:p-8]="!isLanding()"
+      [class.landing-main]="isLanding()"
+    >
       <router-outlet />
     </main>
   </div>

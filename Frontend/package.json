@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:vercel": "ng build --configuration production,vercel",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:f1-blog": "node dist/f1-blog/server/server.mjs"

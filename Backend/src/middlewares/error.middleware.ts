@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express";
+import { NextFunction, Request, Response } from 'express';
 
 export class AppError extends Error {
   constructor(
@@ -17,7 +17,7 @@ export function errorMiddleware(
 ): void {
   if (err instanceof AppError) {
     res.status(err.statusCode).json({
-      status: "error",
+      status: 'error',
       message: err.message,
     });
     return;
@@ -25,7 +25,7 @@ export function errorMiddleware(
 
   console.error(err);
   res.status(500).json({
-    status: "error",
-    message: "Internal server error",
+    status: 'error',
+    message: 'Internal server error',
   });
 }

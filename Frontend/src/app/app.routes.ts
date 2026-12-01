@@ -1,17 +1,41 @@
 import { Routes } from '@angular/router';
-import { Dashboard } from './features/dashboard/dashboard';
-import { Constructors } from './features/constructors/constructors';
-import { Drivers } from './features/drivers/drivers';
-import { Races } from './features/races/races';
-import { Statistics } from './features/statistics/statistics';
-import { Settings } from './features/settings/settings';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-  { path: 'dashboard', component: Dashboard },
-  { path: 'constructors', component: Constructors },
-  { path: 'drivers', component: Drivers },
-  { path: 'races', component: Races },
-  { path: 'statistics', component: Statistics },
-  { path: 'settings', component: Settings },
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'Explore a Fórmula 1 através dos dados | ApexMetrics',
+    loadComponent: () => import('./features/landing/landing').then((module) => module.Landing),
+  },
+  {
+    path: 'dashboard',
+    title: 'Painel | ApexMetrics',
+    loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+  },
+  {
+    path: 'constructors',
+    title: 'Equipes | ApexMetrics',
+    loadComponent: () => import('./features/constructors/constructors').then((m) => m.Constructors),
+  },
+  {
+    path: 'drivers',
+    title: 'Pilotos | ApexMetrics',
+    loadComponent: () => import('./features/drivers/drivers').then((m) => m.Drivers),
+  },
+  {
+    path: 'races',
+    title: 'Corridas | ApexMetrics',
+    loadComponent: () => import('./features/races/races').then((m) => m.Races),
+  },
+  {
+    path: 'statistics',
+    title: 'Estatísticas | ApexMetrics',
+    loadComponent: () => import('./features/statistics/statistics').then((m) => m.Statistics),
+  },
+  {
+    path: 'settings',
+    title: 'Configurações | ApexMetrics',
+    loadComponent: () => import('./features/settings/settings').then((m) => m.Settings),
+  },
+  { path: '**', redirectTo: 'dashboard' },
 ];

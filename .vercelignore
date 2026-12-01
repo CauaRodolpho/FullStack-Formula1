@@ -1,0 +1,12 @@
+.git
+.publishing
+site-artifacts
+docs/screenshots
+Frontend/public/.ideias
+**/node_modules
+**/dist
+**/.angular
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example

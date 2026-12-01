@@ -1,99 +1,125 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { F1Service } from '../../core/services/f1.service';
+import { DatePipe } from '@angular/common';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DriverStanding } from '../../core/models/f1.model';
+import { F1Service } from '../../core/services/f1.service';
+import { TeamLogo } from '../../shared/components/team-logo/team-logo';
 
 @Component({
   selector: 'app-drivers',
   standalone: true,
+  imports: [DatePipe, TeamLogo],
   templateUrl: './drivers.html',
+  styleUrl: './drivers.css',
 })
 export class Drivers implements OnInit {
-  private f1Service = inject(F1Service);
+  private readonly f1Service = inject(F1Service);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
-  drivers = signal<DriverStanding[]>([]);
-  selectedDriverId = signal<string | null>(null);
-  searchQuery = signal('');
-  loading = signal(true);
-  error = signal<string | null>(null);
-  brokenPhotos = signal<Record<string, boolean>>({});
+  readonly drivers = signal<DriverStanding[]>([]);
+  readonly selectedDriverId = signal<string | null>(null);
+  readonly searchQuery = signal('');
+  readonly loading = signal(true);
+  readonly error = signal<string | null>(null);
+  readonly brokenPhotos = signal<Record<string, boolean>>({});
 
-  filteredDrivers = computed(() => {
-    const query = this.searchQuery().toLowerCase().trim();
-    if (!query) return this.drivers();
+  readonly filteredDrivers = computed(() => {
+    const query = this.searchQuery().toLocaleLowerCase().trim();
 
-    return this.drivers().filter(
-      (d) =>
-        d.name.toLowerCase().includes(query) ||
-        d.code.toLowerCase().includes(query) ||
-        d.teamName.toLowerCase().includes(query),
-    );
+    return this.drivers().filter((driver) => {
+      const searchableText = `${driver.name} ${driver.code} ${driver.teamName}`;
+
+      return searchableText.toLocaleLowerCase().includes(query);
+    });
   });
 
-  selectedDriver = computed(() => {
-    const list = this.drivers();
-    const id = this.selectedDriverId();
-    return list.find((d) => d.driverId === id) ?? list[0] ?? null;
-  });
-
-  teammate = computed(() => {
-    const current = this.selectedDriver();
-    if (!current) return null;
+  readonly selectedDriver = computed(() => {
     return (
-      this.drivers().find((d) => d.teamId === current.teamId && d.driverId !== current.driverId) ??
+      this.drivers().find((driver) => driver.driverId === this.selectedDriverId()) ??
+      this.drivers()[0] ??
       null
     );
   });
 
-  driverAge = computed(() => {
-    const dob = this.selectedDriver()?.dateOfBirth;
-    if (!dob) return '--';
-    const diff = Date.now() - new Date(dob).getTime();
-    return Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+  readonly teammates = computed(() => {
+    const selectedDriver = this.selectedDriver();
+
+    return this.drivers().filter((driver) => driver.teamId === selectedDriver?.teamId);
   });
 
-  driverRadarPoints = computed(() => {
-    const driver = this.selectedDriver();
-    const total = Math.max(this.drivers().length, 20);
-    if (!driver) return '';
-
-    const rankFactor = Math.max(60, 100 - ((driver.position - 1) / total) * 35);
-    const winBoost = Math.min(12, driver.wins * 2);
-
-    const values = [
-      Math.min(99, rankFactor + winBoost),
-      Math.min(98, rankFactor + 3),
-      Math.min(99, rankFactor + winBoost - 1),
-      Math.min(96, rankFactor + 2),
-      Math.min(95, 78 + (driver.position <= 5 ? 14 : 6)),
-    ];
-
-    return this.buildRadarPolygon(values);
+  readonly leaderGap = computed(() => {
+    return Math.max(0, (this.drivers()[0]?.points ?? 0) - (this.selectedDriver()?.points ?? 0));
   });
 
-  gridAveragePolygon = this.buildRadarPolygon([76, 74, 75, 73, 75]);
+  readonly teamPointsShare = computed(() => {
+    return this.teamDriverShare(this.selectedDriver()?.points ?? 0);
+  });
+
+  readonly driverAge = computed(() => {
+    const dateOfBirth = this.selectedDriver()?.dateOfBirth;
+
+    if (!dateOfBirth) {
+      return '—';
+    }
+
+    const birthDate = new Date(dateOfBirth);
+    const today = new Date();
+    const birthdayThisYear = Date.UTC(
+      today.getUTCFullYear(),
+      birthDate.getUTCMonth(),
+      birthDate.getUTCDate(),
+    );
+    const hasBirthdayPassed = today.getTime() >= birthdayThisYear;
+
+    return today.getUTCFullYear() - birthDate.getUTCFullYear() - (hasBirthdayPassed ? 0 : 1);
+  });
+
+  constructor() {
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((parameters) => {
+      this.selectedDriverId.set(parameters.get('driver'));
+    });
+  }
 
   ngOnInit(): void {
-    this.f1Service.getDrivers().subscribe({
-      next: (res) => {
-        this.drivers.set(res);
-        if (res.length > 0) {
-          this.selectedDriverId.set(res[0].driverId);
-        }
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set('Erro ao carregar pilotos.');
-        this.loading.set(false);
-      },
-    });
+    this.loadDrivers();
+  }
+
+  loadDrivers(): void {
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.f1Service
+      .getDrivers()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (drivers) => {
+          this.drivers.set(drivers);
+          this.loading.set(false);
+        },
+        error: () => {
+          this.error.set(
+            'Não foi possível carregar os pilotos. Verifique a conexão e tente novamente.',
+          );
+          this.loading.set(false);
+        },
+      });
   }
 
   selectDriver(driverId: string): void {
     this.selectedDriverId.set(driverId);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { driver: driverId },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
   markPhotoBroken(driverId: string): void {
-    this.brokenPhotos.update((prev) => ({ ...prev, [driverId]: true }));
+    this.brokenPhotos.update((brokenPhotos) => ({ ...brokenPhotos, [driverId]: true }));
   }
 
   firstName(fullName: string): string {
@@ -101,29 +127,22 @@ export class Drivers implements OnInit {
   }
 
   lastName(fullName: string): string {
-    const parts = fullName.split(' ');
-    return parts.length > 1 ? parts.slice(1).join(' ') : fullName;
+    return fullName.split(' ').slice(1).join(' ') || fullName;
   }
 
-  teammateShare(driverPoints: number, matePoints: number): number {
-    const sum = driverPoints + matePoints;
-    if (sum === 0) return 50;
-    return Math.round((driverPoints / sum) * 100);
+  teamDriverShare(points: number): number {
+    const teamPoints = this.teammates().reduce((total, driver) => total + driver.points, 0);
+
+    if (teamPoints === 0) {
+      return 0;
+    }
+
+    return Math.round((points / teamPoints) * 100);
   }
 
-  private buildRadarPolygon(values: number[]): string {
-    const cx = 110;
-    const cy = 95;
-    const maxR = 62;
+  pointsPercentage(points: number): number {
+    const leaderPoints = Math.max(this.drivers()[0]?.points ?? 0, 1);
 
-    return values
-      .map((val, idx) => {
-        const angle = ((-90 + idx * 72) * Math.PI) / 180;
-        const r = (val / 100) * maxR;
-        const x = (cx + r * Math.cos(angle)).toFixed(1);
-        const y = (cy + r * Math.sin(angle)).toFixed(1);
-        return `${x},${y}`;
-      })
-      .join(' ');
+    return (points / leaderPoints) * 100;
   }
 }

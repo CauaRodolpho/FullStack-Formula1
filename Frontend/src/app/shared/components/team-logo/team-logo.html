@@ -1,0 +1,16 @@
+@if (logoUrl(); as source) {
+  @if (failedSource() !== source) {
+    <img
+      [src]="source"
+      [alt]="name()"
+      width="120"
+      height="80"
+      loading="lazy"
+      (error)="failedSource.set(source)"
+    />
+  } @else {
+    <span>{{ name().slice(0, 3).toUpperCase() }}</span>
+  }
+} @else {
+  <span>{{ name().slice(0, 3).toUpperCase() }}</span>
+}

@@ -22,12 +22,11 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": [".ideias/**"]
               }
             ],
-            "styles": [
-              "src/global.css"
-            ],
+            "styles": ["src/global.css"],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
@@ -38,6 +37,18 @@
             }
           },
           "configurations": {
+            "vercel": {
+              "server": false,
+              "ssr": false,
+              "outputMode": "static",
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public",
+                  "ignore": [".ideias/**"]
+                }
+              ]
+            },
             "production": {
               "budgets": [
                 {
@@ -51,7 +62,12 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "styles": true,
+                "fonts": false
+              }
             },
             "development": {
               "optimization": false,
@@ -62,6 +78,9 @@
           "defaultConfiguration": "production"
         },
         "serve": {
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {

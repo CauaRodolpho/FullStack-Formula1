@@ -1,0 +1,171 @@
+export interface CircuitDetails {
+  image: string;
+  length: string | null;
+  laps: string | null;
+  lapRecord: string | null;
+  source: string;
+}
+
+export const CIRCUITS: Record<string, CircuitDetails> = {
+  albert_park: {
+    image: '/circuits/albert_park.webp',
+    length: '5.278km',
+    laps: '58',
+    lapRecord: '1:19.813',
+    source: 'https://www.formula1.com/en/racing/2026/australia',
+  },
+  shanghai: {
+    image: '/circuits/shanghai.webp',
+    length: '5.451km',
+    laps: '56',
+    lapRecord: '1:32.238',
+    source: 'https://www.formula1.com/en/racing/2026/china',
+  },
+  suzuka: {
+    image: '/circuits/suzuka.webp',
+    length: '5.807km',
+    laps: '53',
+    lapRecord: '1:30.965',
+    source: 'https://www.formula1.com/en/racing/2026/japan',
+  },
+  miami: {
+    image: '/circuits/miami.webp',
+    length: '5.412km',
+    laps: '57',
+    lapRecord: '1:29.708',
+    source: 'https://www.formula1.com/en/racing/2026/miami',
+  },
+  villeneuve: {
+    image: '/circuits/villeneuve.webp',
+    length: '4.361km',
+    laps: '70',
+    lapRecord: '1:13.078',
+    source: 'https://www.formula1.com/en/racing/2026/canada',
+  },
+  monaco: {
+    image: '/circuits/monaco.webp',
+    length: '3.337km',
+    laps: '78',
+    lapRecord: '1:12.909',
+    source: 'https://www.formula1.com/en/racing/2026/monaco',
+  },
+  catalunya: {
+    image: '/circuits/catalunya.webp',
+    length: '4.657km',
+    laps: '66',
+    lapRecord: '1:15.743',
+    source: 'https://www.formula1.com/en/racing/2026/barcelona-catalunya',
+  },
+  red_bull_ring: {
+    image: '/circuits/red_bull_ring.webp',
+    length: '4.326km',
+    laps: '71',
+    lapRecord: '1:07.924',
+    source: 'https://www.formula1.com/en/racing/2026/austria',
+  },
+  silverstone: {
+    image: '/circuits/silverstone.webp',
+    length: '5.891km',
+    laps: '52',
+    lapRecord: '1:27.097',
+    source: 'https://www.formula1.com/en/racing/2026/great-britain',
+  },
+  spa: {
+    image: '/circuits/spa.webp',
+    length: '7.004km',
+    laps: '44',
+    lapRecord: '1:44.701',
+    source: 'https://www.formula1.com/en/racing/2026/belgium',
+  },
+  hungaroring: {
+    image: '/circuits/hungaroring.webp',
+    length: '4.381km',
+    laps: '70',
+    lapRecord: '1:16.627',
+    source: 'https://www.formula1.com/en/racing/2026/hungary',
+  },
+  zandvoort: {
+    image: '/circuits/zandvoort.webp',
+    length: '4.259km',
+    laps: '72',
+    lapRecord: '1:11.097',
+    source: 'https://www.formula1.com/en/racing/2026/netherlands',
+  },
+  monza: {
+    image: '/circuits/monza.webp',
+    length: '5.793km',
+    laps: '53',
+    lapRecord: '1:20.901',
+    source: 'https://www.formula1.com/en/racing/2026/italy',
+  },
+  madring: {
+    image: '/circuits/madring.webp',
+    length: '5.414km',
+    laps: '57',
+    lapRecord: '1:35.587',
+    source: 'https://www.formula1.com/en/racing/2026/spain',
+  },
+  baku: {
+    image: '/circuits/baku.webp',
+    length: '6.003km',
+    laps: '51',
+    lapRecord: '1:43.009',
+    source: 'https://www.formula1.com/en/racing/2026/azerbaijan',
+  },
+  sepang: {
+    image: '/circuits/sepang.webp',
+    length: '5.543km',
+    laps: '56',
+    lapRecord: '1:34.080',
+    source: 'https://www.formula1.com/en/racing/2026/bahrain',
+  },
+  marina_bay: {
+    image: '/circuits/marina_bay.webp',
+    length: '4.927km',
+    laps: '62',
+    lapRecord: '1:33.808',
+    source: 'https://www.formula1.com/en/racing/2026/singapore',
+  },
+  americas: {
+    image: '/circuits/americas.webp',
+    length: '5.513km',
+    laps: '56',
+    lapRecord: '1:36.169',
+    source: 'https://www.formula1.com/en/racing/2026/united-states',
+  },
+  rodriguez: {
+    image: '/circuits/rodriguez.webp',
+    length: '4.304km',
+    laps: '71',
+    lapRecord: '1:17.774',
+    source: 'https://www.formula1.com/en/racing/2026/mexico',
+  },
+  interlagos: {
+    image: '/circuits/interlagos.webp',
+    length: '4.309km',
+    laps: '71',
+    lapRecord: '1:10.540',
+    source: 'https://www.formula1.com/en/racing/2026/brazil',
+  },
+  vegas: {
+    image: '/circuits/vegas.webp',
+    length: '6.201km',
+    laps: '50',
+    lapRecord: '1:33.365',
+    source: 'https://www.formula1.com/en/racing/2026/las-vegas',
+  },
+  losail: {
+    image: '/circuits/losail.webp',
+    length: '5.419km',
+    laps: '57',
+    lapRecord: '1:22.384',
+    source: 'https://www.formula1.com/en/racing/2026/qatar',
+  },
+  yas_marina: {
+    image: '/circuits/yas_marina.webp',
+    length: '5.281km',
+    laps: '58',
+    lapRecord: '1:25.637',
+    source: 'https://www.formula1.com/en/racing/2026/united-arab-emirates',
+  },
+};
