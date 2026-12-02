@@ -39,6 +39,7 @@
   display: block;
   font: 700 2rem var(--font-mono);
   margin: 16px 0;
+  overflow-wrap: anywhere;
 }
 .teammate-group {
   margin-bottom: 24px;
@@ -69,6 +70,22 @@
   }
 }
 @media (max-width: 767px) {
+  .statistics-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .history-section {
+    grid-column: auto;
+  }
+}
+@container workspace (max-width: 1100px) {
+  .statistics-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .history-section {
+    grid-column: 1 / -1;
+  }
+}
+@container workspace (max-width: 650px) {
   .statistics-layout {
     grid-template-columns: minmax(0, 1fr);
   }

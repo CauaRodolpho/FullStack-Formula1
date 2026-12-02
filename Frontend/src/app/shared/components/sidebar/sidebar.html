@@ -10,6 +10,7 @@
   [class.w-20]="isCollapsed"
   [class.p-6]="!isCollapsed"
   [class.p-3]="isCollapsed"
+  [attr.data-collapsed]="isCollapsed"
 >
   <button
     type="button"
@@ -64,9 +65,7 @@
           size="20"
           class="shrink-0"
         />
-        @if (!isCollapsed) {
-          <span class="text-sm font-medium whitespace-nowrap">Painel</span>
-        }
+        <span class="text-sm font-medium whitespace-nowrap">Painel</span>
       </a>
 
       <a
@@ -81,9 +80,7 @@
           size="20"
           class="shrink-0"
         />
-        @if (!isCollapsed) {
-          <span class="text-sm font-medium whitespace-nowrap">Equipes</span>
-        }
+        <span class="text-sm font-medium whitespace-nowrap">Equipes</span>
       </a>
 
       <a
@@ -98,9 +95,7 @@
           size="20"
           class="shrink-0"
         />
-        @if (!isCollapsed) {
-          <span class="text-sm font-medium whitespace-nowrap">Pilotos</span>
-        }
+        <span class="text-sm font-medium whitespace-nowrap">Pilotos</span>
       </a>
 
       <a
@@ -115,9 +110,7 @@
           size="20"
           class="shrink-0"
         />
-        @if (!isCollapsed) {
-          <span class="text-sm font-medium whitespace-nowrap">Corridas</span>
-        }
+        <span class="text-sm font-medium whitespace-nowrap">Corridas</span>
       </a>
 
       <a
@@ -132,9 +125,7 @@
           size="20"
           class="shrink-0"
         />
-        @if (!isCollapsed) {
-          <span class="text-sm font-medium whitespace-nowrap">Estatísticas</span>
-        }
+        <span class="text-sm font-medium whitespace-nowrap">Estatísticas</span>
       </a>
     </nav>
   </div>

@@ -20,6 +20,7 @@
 .settings-fields input:not([type='range']):not([type='checkbox']),
 .settings-fields select {
   width: 100%;
+  min-width: 0;
   min-height: 46px;
   padding: 10px 12px;
   border: 1px solid #5d6f84;
@@ -27,6 +28,14 @@
   color: #f2f5fa;
   background: #141e2a;
   font-size: 0.9rem;
+}
+@container workspace (max-width: 700px) {
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-save {
+    grid-column: auto;
+  }
 }
 .settings-fields input[type='range'] {
   width: 100%;

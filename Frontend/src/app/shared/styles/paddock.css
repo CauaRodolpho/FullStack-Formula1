@@ -44,6 +44,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
 }
 .panel-heading h2,
 .panel-heading h3 {
@@ -119,6 +120,7 @@
   justify-content: space-between;
   gap: 8px;
   margin-top: 10px;
+  flex-wrap: wrap;
 }
 .standing-score strong {
   font-size: 1.7rem;
@@ -205,6 +207,8 @@
 .detail-list dd {
   text-align: right;
   color: #f2f5fa;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .comparison-row {
   display: grid;
@@ -306,5 +310,28 @@
   }
   .paddock-search {
     width: 100%;
+  }
+}
+@container workspace (max-width: 1180px) {
+  .paddock-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .paddock-layout > .paddock-stack:last-child {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container workspace (max-width: 900px) {
+  .paddock-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container workspace (max-width: 600px) {
+  .paddock-layout > .paddock-stack:last-child {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stat-tiles {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
   }
 }

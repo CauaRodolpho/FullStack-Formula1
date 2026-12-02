@@ -1,6 +1,7 @@
 :host {
   display: block;
   min-width: 0;
+  container: points-chart / inline-size;
 }
 .chart-legend {
   display: flex;
@@ -81,6 +82,17 @@ summary:focus-visible,
   outline-offset: 3px;
 }
 @media (max-width: 767px) {
+  svg {
+    min-width: 600px;
+  }
+  .chart-hint {
+    display: block;
+    margin-top: 8px;
+    color: #bac9da;
+    font-size: 0.8rem;
+  }
+}
+@container points-chart (max-width: 600px) {
   svg {
     min-width: 600px;
   }
