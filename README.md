@@ -142,7 +142,7 @@ Na página de estatísticas, escolha quaisquer dois pilotos com resultados publi
 
 O ranking recente soma os pontos dos últimos cinco GPs publicados e das sprints correspondentes. A distância para o líder usa o maior acumulado dos resultados **em cada etapa**, incluindo empates; zero indica liderança. As telas explicam a diferença entre pontos calculados e ajustes exclusivos do campeonato.
 
-A seleção pode ser compartilhada pela URL: `/statistics?analysis=comparison&driverA=verstappen&driverB=leclerc`. As outras análises usam `analysis=recent` e `analysis=gap`. As novas análises carregam independentemente do resumo de estatísticas; dados ausentes são indicados na interface.
+A seleção pode ser compartilhada pela URL: `/statistics?analysis=comparison&driverA=max_verstappen&driverB=leclerc`. As outras análises usam `analysis=recent` e `analysis=gap`. As novas análises carregam independentemente do resumo de estatísticas; dados ausentes são indicados na interface.
 
 ### Organização e integração
 
