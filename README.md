@@ -1,143 +1,169 @@
-# ApexMetrics — Formula One Insights
+# ApexMetrics — Fórmula 1 através dos dados
 
-Aplicação de portfólio para explorar classificação de pilotos, equipes e calendário da Fórmula 1. Interface Angular com API Node/Express, inspirada em painéis de automobilismo.
+Aplicação full stack para explorar classificações, equipes, circuitos e a evolução do campeonato de Fórmula 1. Construída com **Angular, TypeScript e Node.js/Express**, integra uma API própria às fontes externas **Jolpica F1 e OpenF1**.
 
-Projeto de desenvolvimento júnior com foco em consumo de APIs, contratos TypeScript, estados de interface e separação de responsabilidades. Não utiliza telemetria ao vivo nem exige autenticação própria.
+Projeto de portfólio de **Cauã Rodolpho**, com foco em integração de APIs, organização do código, tratamento de falhas e testes automatizados.
 
-## Deploy na Vercel
+## Demonstração
 
-O repositório está configurado para **um único projeto Vercel**, importado pela raiz, com preset **Other** e Node.js **24.x**. O frontend é estático e a API Express roda como função Node na mesma origem.
+**[Acessar o projeto na Vercel](https://fullstack-formula1.vercel.app/)** · [Explorar o painel](https://fullstack-formula1.vercel.app/dashboard)
 
-Consulte o [guia de deploy](docs/DEPLOY_VERCEL.md) e a [análise técnica para o portfólio](docs/ANALISE_PORTFOLIO.md).
+![Landing page do ApexMetrics com apresentação e prévia do painel](docs/screenshots/landing-desktop.jpg)
 
-```powershell
-npm run build:vercel
-npm run test:vercel
-```
-
-Esses comandos pressupõem as dependências instaladas na raiz, em `Frontend` e em `Backend`. A configuração está em `vercel.json`; não selecione apenas uma das subpastas ao importar. A publicação na conta Vercel ainda precisa ser realizada e validada em Preview.
+[Ver capturas das páginas em desktop e celular](docs/screenshots/README.md).
 
 ## Funcionalidades
 
-- Landing page na rota inicial, com apresentação do projeto, prévia real e acesso ao painel em `/dashboard`.
-- Dashboard com líderes, classificação e próximo GP.
-- Busca de pilotos, perfil selecionável e comparação de pontos entre companheiros.
-- Equipes com ficha técnica, pilotos, carros e logos locais das 11 equipes de 2026.
-- Perfis de pilotos e equipes compartilháveis pela URL (`?driver=` e `?team=`).
-- Comparações de pontos calculadas com a classificação, sem índices de desempenho fictícios nas páginas de pilotos e equipes.
-- Calendário selecionável com traçados dos 23 circuitos, programação real, sessões sprint e contagem regressiva.
-- Gráficos históricos com resultados reais de corridas e sprints, legenda e tabela acessível.
-- Preferências locais: perfil, favoritos, tamanho da fonte, contraste ampliado e fuso da programação.
-- Layout para desktop e celular, navegação por teclado e respeito a movimento reduzido.
-- API com cache, validação de temporada, timeout e deduplicação de consultas externas.
-- Dashboard parcial quando uma das fontes fica indisponível.
+- **Painel:** líderes do campeonato, classificação, próximo GP e evolução de pontos.
+- **Pilotos:** busca, perfil selecionável e comparação de pontos entre companheiros.
+- **Equipes:** classificação, ficha técnica, pilotos, carros e logos coloridos.
+- **Calendário:** circuitos, programação das sessões, sprints e contagem regressiva.
+- **Estatísticas:** histórico acumulado com resultados de GPs e sprints, gráficos e tabelas de consulta.
+- **Personalização:** favoritos, fonte, contraste e fuso horário, salvos no navegador.
+- **Navegação:** layout para celular, perfis compartilháveis pela URL e suporte ao teclado.
 
-## Executar localmente
+## Tecnologias e fontes de dados
 
-Requer Node.js 24 e npm. Em dois terminais:
+| Tecnologia ou fonte       | Responsabilidade                                                      |
+| ------------------------- | --------------------------------------------------------------------- |
+| Angular                   | Componentes standalone, Signals, rotas sob demanda e integração HTTP. |
+| TypeScript                | Contratos e tipos do frontend e do backend.                           |
+| Node.js + Express         | Endpoints, regras de negócio e normalização dos dados externos.       |
+| API própria               | Catálogo editorial de equipes e circuitos, organizado por temporada.  |
+| Jolpica F1                | Classificações, calendário e resultados de corridas e sprints.        |
+| OpenF1                    | URLs das fotos dos pilotos.                                           |
+| Vitest + Node Test Runner | Testes do frontend, backend e adaptadores de hospedagem.              |
+| Prettier + GitHub Actions | Formatação compartilhada e verificações automatizadas.                |
+| Vercel                    | Frontend estático e API Node no mesmo domínio.                        |
 
-```powershell
-cd Backend
-npm ci
-npm run dev
-```
-
-```powershell
-cd Frontend
-npm ci
-npm start
-```
-
-Abra http://localhost:4200. A API atende em http://localhost:3333/api/v1.
-
-## Verificar
-
-Para as convenções de organização e leitura do código, consulte [CONTRIBUTING.md](CONTRIBUTING.md).
-O padrão também está registrado em [AGENTS.md](AGENTS.md) para futuras alterações assistidas.
-Na raiz, execute `npm ci`, `npm run format` e `npm run format:check`.
-
-```powershell
-cd Backend
-npm test
-```
-
-```powershell
-cd Frontend
-npm test -- --watch=false
-npm run build
-```
+Jolpica e OpenF1 são fontes independentes, não APIs oficiais da Formula 1. Imagens dos carros, logos e traçados são arquivos estáticos; nossa API fornece suas URLs. Os gráficos são calculados a partir dos resultados recebidos.
 
 ## Arquitetura
 
+```mermaid
+flowchart LR
+    Angular[Frontend Angular] -->|HTTP /api/v1| Backend[Backend Node e Express]
+    Backend --> Catalogo[Catálogo próprio por temporada]
+    Backend --> Jolpica[Jolpica: classificações e resultados]
+    Backend --> OpenF1[OpenF1: fotos dos pilotos]
+    Catalogo --> Assets[URLs de imagens estáticas]
+```
+
+O Angular conversa com nosso backend. Controllers cuidam de HTTP; services concentram regras e integrações; clientes separados consultam os provedores. O frontend recebe contratos normalizados, em vez de depender diretamente dos formatos externos.
+
 ```text
 Frontend/src/app/
-  core/          Modelos, integração HTTP e preferências
-  features/      Dashboard, pilotos, equipes, corridas, estatísticas e configurações
-  shared/        Navegação e cabeçalho
+  features/           Páginas e interações por funcionalidade
+  core/models/        Contratos usados pelo frontend
+  core/services/      HTTP, estado compartilhado e preferências
+  shared/             Componentes e estilos reutilizáveis
 Backend/src/
-  controllers/   Contratos HTTP e validação
-  services/      Integração com fontes externas e cache
-  config/        Ambiente e metadados editoriais das equipes
-  types/         DTOs da API
+  routes/             URLs da API
+  controllers/        Entrada, validação de parâmetros e resposta HTTP
+  services/           Domínio, clientes externos, validadores e cache
+  config/seasons/     Cadastros editoriais por temporada
+  types/              Contratos do backend e das fontes externas
+api/                  Entrada da função Node na Vercel
+hosting/              Adaptadores e testes de hospedagem
+docs/                 Guias e capturas do projeto
 ```
 
-As rotas Angular carregam sob demanda. As páginas consomem DTOs normalizados pelo back-end; o browser não depende dos formatos brutos dos provedores.
+Consulte os [endpoints e exemplos da API](docs/API.md) e o [guia de organização do código](CONTRIBUTING.md).
 
-## API
+## Executar localmente
 
-### Catálogo próprio
+**Pré-requisitos:** Node.js **24.x**, npm e acesso à internet para consultar as fontes externas.
 
-`GET /api/v1/teams`, `/teams/:id`, `/circuits` e `/circuits/:id` expõem o cadastro editorial de 2026. Exemplos: `/api/v1/teams/ferrari` e `/api/v1/circuits/interlagos`. IDs desconhecidos retornam 404 JSON.
-
-O catálogo aceita `?season=2026`. O padrão é explicitamente 2026; um ano ainda não cadastrado retorna 404, e uma temporada inválida retorna 400. Para adicionar outro ano, cadastre os dados em `Backend/src/config/seasons/<ano>` e registre-os em `seasons/index.ts`. O calendário avançar de ano não altera a temporada do catálogo automaticamente.
-
-O Angular consulta esse catálogo para obter logos, carros e detalhes dos circuitos. Os arquivos de imagem continuam estáticos; o JSON retorna suas URLs. Os cadastros ficam em `Backend/src/config`, sem banco de dados ou CRUD público. As respostas identificam a origem como `apexmetrics-editorial` e a temporada, separadas das classificações e resultados consultados nas fontes externas Jolpica/OpenF1. Não se trata de uma API oficial da Formula 1.
-
-Equipes e circuitos carregam independentemente: a falha de uma consulta não apaga a outra, e a nova tentativa solicita apenas o catálogo pendente. Jolpica e OpenF1 possuem clientes separados. As respostas externas são verificadas em execução nos campos consumidos, incluindo estrutura, números finitos, datas e URLs HTTPS das fotos. Formatos inválidos da Jolpica geram erro 502; fotos inválidas são descartadas sem bloquear a classificação. Os contratos não incluem índices fictícios de desempenho.
-
-`GET /api/v1/health`, `/dashboard`, `/drivers`, `/constructors`, `/races`, `/statistics`, `/history`.
-
-As rotas de dados aceitam `?season=current` ou um ano com quatro dígitos. Respostas incluem `data` e `meta` com temporada, indicação de cache, timestamp de geração (`updatedAt`) e horário da resposta (`servedAt`). O health verifica o processo local, não a disponibilidade dos provedores.
-
-| Variável no backend | Padrão                         |
-| ------------------- | ------------------------------ |
-| PORT                | 3333                           |
-| CORS_ORIGIN         | http://localhost:4200          |
-| F1_API_BASE_URL     | https://api.jolpi.ca/ergast/f1 |
-
-## Produção
-
-1. Backend: `npm ci`, `npm run build`, `npm start`.
-2. Frontend: `npm ci`, `npm run build`, `npm run serve:ssr:f1-blog`.
-3. Configure `API_ORIGIN` no servidor do front para a origem do backend (ex.: `https://api.seudominio.com`). O gateway encaminha `/api/v1` mantendo a mesma origem no browser.
-4. Configure `PORT` conforme a hospedagem. O servidor Angular usa 4000 por padrão. Use a mesma versão de Node da validação local.
-
-Para hospedagem estática, configure um reverse proxy para `/api/v1` e fallback das rotas Angular.
-
-### Pacote para Sites / Worker
-
-Após `npm run build` em `Frontend`, execute na raiz:
+Na raiz do repositório, instale as dependências:
 
 ```powershell
-npm run build:hosted
-npm run test:hosted
+npm ci
+npm ci --prefix Backend
+npm ci --prefix Frontend
 ```
 
-O pacote `dist/server/index.js` serve o Angular e a API na mesma origem, com os mesmos serviços de domínio do Express. Assets são incorporados ao Worker e não há dependência de um servidor localhost. A publicação no Sites usa um checkout isolado em `.publishing/apexmetrics`; credenciais não fazem parte do projeto.
+Em um terminal, inicie a API:
 
-As páginas dinâmicas usam renderização no cliente, evitando gravar dados da temporada no HTML durante o build. A API tem cache em memória por instância. Reinícios e novas instâncias podem gerar novas consultas.
+```powershell
+npm run dev --prefix Backend
+```
 
-## Fontes e limites
+Em outro terminal, inicie o frontend:
 
-- Classificações e calendário: Jolpica F1; fotografias: OpenF1.
-- Cache em memória: 10–60 minutos, reiniciado com o processo. Não é telemetria ao vivo.
-- O histórico soma pontos dos resultados de GPs concluídos e suas sprints. Ajustes aplicados apenas à classificação do campeonato podem gerar diferenças. As classificações oficiais continuam sendo usadas nos rankings.
-- A volta mais rápida exibida é a do último GP com resultados. Não são simulados clima, pit stops ou telemetria.
-- Programação recebida em UTC e convertida para Brasília ou UTC conforme preferência. A contagem regressiva não anuncia corridas como transmissão ao vivo.
-- Metadados técnicos das equipes são cadastros editoriais e precisam de revisão por temporada. Dados e traçados dos circuitos foram consultados nas páginas oficiais da F1.
-- Carros e logos de 2026 ficam em `Frontend/public/cars` e `Frontend/public/teams`. A origem e a URL de download de cada arquivo estão em `Frontend/public/asset-sources.json`. Retratos podem faltar; a interface oferece alternativas textuais quando uma imagem está indisponível.
-- A integração usa os endpoints canônicos da Jolpica e identifica o cliente HTTP como `ApexMetrics/1.0`. Respostas 502/503/504 recebem uma única nova tentativa; 403 é informado sem tentativas repetidas. Equipes continuam disponíveis quando apenas o complemento de pilotos falha.
-- As referências em `Frontend/public/.ideias` orientam o visual; os números e textos demonstrativos das imagens não foram copiados como dados reais.
-- Preferências ficam somente no navegador. A interface mantém apenas controles implementados.
+```powershell
+npm start --prefix Frontend
+```
 
-Projeto independente, sem afiliação à Formula 1, equipes ou pilotos. Marcas e imagens pertencem aos respectivos titulares.
+Abra [http://localhost:4200](http://localhost:4200). A API responde em [http://localhost:3333/api/v1](http://localhost:3333/api/v1), e o proxy do Angular encaminha as consultas de `/api/v1` ao backend.
+
+### Variáveis de ambiente
+
+Os valores padrão permitem executar sem criar um `.env`. Para personalizar, copie `Backend/.env.example` para `Backend/.env` e inicie o backend dentro de `Backend`, para que o dotenv carregue esse arquivo:
+
+```powershell
+cd Backend
+npm run dev
+```
+
+| Variável          | Padrão                           | Finalidade                                      |
+| ----------------- | -------------------------------- | ----------------------------------------------- |
+| `PORT`            | `3333`                           | Porta do backend local.                         |
+| `CORS_ORIGIN`     | `http://localhost:4200`          | Origem permitida para consultas entre domínios. |
+| `F1_API_BASE_URL` | `https://api.jolpi.ca/ergast/f1` | Origem da Jolpica usada pelo backend.           |
+
+Não é necessária chave de API para as consultas utilizadas. Arquivos `.env` não devem ser enviados ao Git. Se mudar a porta local da API, ajuste também `Frontend/proxy.conf.json`.
+
+## Testes e qualidade
+
+Execute os comandos abaixo a partir da raiz:
+
+```powershell
+# Regras de domínio e integrações do backend
+npm test --prefix Backend
+
+# Comportamento do frontend e consultas HTTP simuladas
+npm test --prefix Frontend -- --watch=false
+
+# Build de produção e testes do pacote Vercel
+npm run build:vercel
+npm run test:vercel
+
+# Conferência de formatação
+npm run format:check
+```
+
+Para aplicar a formatação, use `npm run format`. O GitHub Actions verifica formatação, builds e testes. Os testes cobrem, entre outros casos, respostas externas inválidas, falhas parciais, concorrência, pontos das sprints e seleção do catálogo por temporada. Eles não substituem a revisão no navegador ou a verificação em produção.
+
+## Decisões técnicas
+
+- **Backend intermediário:** reúne as fontes, transforma as respostas e mantém o Angular separado das particularidades dos provedores.
+- **Clientes HTTP separados:** Jolpica e OpenF1 possuem regras próprias de consulta e validação. Fotos indisponíveis não bloqueiam a classificação.
+- **Validação em execução:** os campos externos consumidos são verificados antes do mapeamento; tipos TypeScript não substituem essa etapa.
+- **Cache e deduplicação:** reduzem chamadas repetidas. Consultas concorrentes ao mesmo recurso podem compartilhar a requisição em andamento.
+- **Carregamento independente:** equipes e circuitos preservam os dados carregados quando a outra consulta falha; a nova tentativa busca o recurso pendente.
+- **Catálogo por temporada:** dados editoriais ficam em arquivos tipados. Um ano sem cadastro retorna 404, sem reaproveitar silenciosamente informações de outra temporada.
+- **Deploy na mesma origem:** a Vercel serve o Angular e encaminha `/api/v1` à função Express. O navegador não depende de um endereço localhost em produção.
+
+O deploy principal está definido em `vercel.json`, com importação pela raiz do repositório. Veja o [guia de publicação na Vercel](docs/DEPLOY_VERCEL.md). O adaptador alternativo de Worker fica em `hosting/worker.ts`; ele não é necessário para publicar na Vercel.
+
+## Limitações conhecidas
+
+- A atualização e a disponibilidade dos dados dependem das fontes externas. Não há transmissão nem telemetria ao vivo.
+- O cache é em memória por instância: pode desaparecer em reinícios e não é compartilhado entre instâncias da Vercel.
+- O histórico exige várias consultas no primeiro acesso. A soma dos resultados pode diferir de ajustes aplicados exclusivamente à classificação do campeonato.
+- O catálogo editorial disponível é de **2026**. Fichas técnicas e assets precisam de revisão para novas temporadas.
+- Preferências ficam no navegador. Não há conta própria, sincronização entre dispositivos, banco de dados ou CRUD público do catálogo.
+- A versão Vercel renderiza as páginas no cliente. Ainda não existe uma suíte completa de testes de ponta a ponta nem uma auditoria formal de acessibilidade.
+- O build possui um aviso de tamanho do CSS da landing, abaixo do limite que impede a compilação.
+
+## Autor, contato e créditos
+
+Desenvolvido por **Cauã Rodolpho**.
+
+- [Perfil no GitHub](https://github.com/CauaRodolpho)
+- [Código-fonte](https://github.com/CauaRodolpho/FullStack-Formula1)
+- [Sugestões e problemas](https://github.com/CauaRodolpho/FullStack-Formula1/issues)
+
+Dados fornecidos por [Jolpica F1](https://github.com/jolpica/jolpica-f1) e [OpenF1](https://openf1.org/). As fontes das imagens e dos traçados estão registradas em [ASSETS.md](ASSETS.md) e nos manifests de `Frontend/public`.
+
+Projeto independente de portfólio, sem afiliação à Formula 1, equipes ou pilotos. Marcas e imagens pertencem aos respectivos titulares; a indicação de origem não concede uma licença de redistribuição.
