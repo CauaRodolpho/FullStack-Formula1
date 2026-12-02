@@ -17,7 +17,6 @@ const sourceEntries = [
   '.prettierrc.json',
   '.editorconfig',
   'AGENTS.md',
-  'CONTRIBUTING.md',
   'README.md',
   'ASSETS.md',
 ];

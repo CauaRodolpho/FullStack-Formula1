@@ -1,6 +1,6 @@
 # Convenções de desenvolvimento
 
-Estas regras se aplicam ao front e ao back. Leia também `CONTRIBUTING.md` antes de alterar código.
+Estas regras se aplicam ao front e ao back.
 
 - Escreva código para uma pessoa iniciante conseguir acompanhar o fluxo.
 - Use Prettier da raiz: `npm run format` e `npm run format:check`.

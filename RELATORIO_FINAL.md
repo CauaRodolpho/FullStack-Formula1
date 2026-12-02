@@ -46,7 +46,7 @@ Os textos e números ilustrativos das referências não foram tratados como dado
 ### Organização profissional
 
 - Prettier compartilhado entre front e back, formatação ao salvar no VS Code e checagem automatizada no GitHub Actions.
-- Regras em `AGENTS.md` e guia didático em `CONTRIBUTING.md`.
+- Regras de organização em `AGENTS.md`.
 - Templates, estilos e lógica separados; serviços concentram HTTP, persistência e regras compartilhadas.
 - Controllers cuidam de HTTP; serviços tratam domínio e integrações; contratos descrevem os dados.
 - Componentes compartilhados para gráficos, histórico, logos e apresentação recorrente.

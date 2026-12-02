@@ -68,7 +68,7 @@ hosting/              Adaptadores e testes de hospedagem
 docs/                 Guias e capturas do projeto
 ```
 
-Consulte os [endpoints e exemplos da API](docs/API.md) e o [guia de organização do código](CONTRIBUTING.md).
+Consulte os [endpoints e exemplos da API](docs/API.md).
 
 ## Executar localmente
 
