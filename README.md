@@ -160,7 +160,7 @@ O deploy está definido em `vercel.json`, com importação pela raiz do reposit�
 
 Desenvolvido por **Cauã Rodolpho**.
 
-O desenvolvimento contou com apoio de IA em soluções de testes, integração e consumo de APIs, além de interface, documentação e configuração de deploy.
+Ferramentas de IA foram utilizadas como apoio ao desenvolvimento e à revisão de soluções, incluindo testes e integração de APIs.
 
 - [Perfil no GitHub](https://github.com/CauaRodolpho)
 - [Código-fonte](https://github.com/CauaRodolpho/FullStack-Formula1)

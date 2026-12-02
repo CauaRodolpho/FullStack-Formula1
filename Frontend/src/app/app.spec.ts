@@ -47,7 +47,7 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const workspace = compiled.querySelector<HTMLElement>('.workspace-content');
 
-    // JSDOM does not implement element scrolling, which navigation resets in the browser.
+    // O JSDOM não implementa a rolagem usada na navegação do aplicativo.
     if (workspace) {
       workspace.scrollTo = vi.fn();
     }

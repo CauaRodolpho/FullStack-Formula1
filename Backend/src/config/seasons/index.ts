@@ -8,7 +8,7 @@ export interface SeasonCatalog {
   circuits: Record<string, CircuitDetails>;
 }
 
-// O padrão é explícito: mudar o ano do calendário não transforma dados de 2026 em 2027.
+// O catálogo não muda de temporada automaticamente na virada do ano.
 export const DEFAULT_CATALOG_SEASON = '2026';
 
 export const SEASON_CATALOGS: Record<string, SeasonCatalog> = {

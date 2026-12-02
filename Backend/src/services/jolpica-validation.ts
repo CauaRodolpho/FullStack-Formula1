@@ -106,7 +106,6 @@ function standings(
       }
     }
   }
-  // O cast acontece somente após verificar os campos efetivamente consumidos.
   return value as SourceStandingsResponse;
 }
 
