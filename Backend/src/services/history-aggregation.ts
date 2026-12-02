@@ -1,5 +1,10 @@
 import { getTeamMetadata } from '../config/teams.config';
-import { HistoryDTO, PointsSeriesDTO, SourceResultRace } from '../types/history.types';
+import {
+  DriverHistoryDTO,
+  HistoryDTO,
+  PointsSeriesDTO,
+  SourceResultRace,
+} from '../types/history.types';
 
 /** Soma pontos publicados nos resultados. Ajustes exclusivos do campeonato não são inferidos. */
 export function aggregateHistory(
@@ -8,7 +13,7 @@ export function aggregateHistory(
   sprints: SourceResultRace[],
 ): HistoryDTO {
   const rounds = [...races].sort((first, second) => Number(first.round) - Number(second.round));
-  const driverTotals = new Map<string, PointsSeriesDTO>();
+  const driverTotals = new Map<string, DriverHistoryDTO>();
   const teamTotals = new Map<string, PointsSeriesDTO>();
   const podiums = new Map<string, HistoryDTO['podiums'][number]>();
   const sprintResults = new Map(sprints.map((race) => [race.round, race.SprintResults ?? []]));
@@ -16,6 +21,9 @@ export function aggregateHistory(
   for (const [index, race] of rounds.entries()) {
     for (const series of [...driverTotals.values(), ...teamTotals.values()]) {
       series.points.push(series.points.at(-1) ?? 0);
+    }
+    for (const driver of driverTotals.values()) {
+      driver.roundPoints.push(0);
     }
 
     const results = [...(race.Results ?? []), ...(sprintResults.get(race.round) ?? [])];
@@ -32,6 +40,10 @@ export function aggregateHistory(
           name: driverName,
           color,
           points: Array(index + 1).fill(0),
+          roundPoints: Array(index + 1).fill(0),
+          wins: 0,
+          podiums: 0,
+          raceResults: 0,
         });
       }
 
@@ -51,11 +63,19 @@ export function aggregateHistory(
       }
 
       driverTotals.get(driverId)!.points[index] += earnedPoints;
+      driverTotals.get(driverId)!.roundPoints[index] += earnedPoints;
       teamTotals.get(teamId)!.points[index] += earnedPoints;
     }
 
     for (const result of race.Results ?? []) {
-      if (Number(result.position) <= 3) {
+      const driver = driverTotals.get(result.Driver.driverId)!;
+      const position = Number(result.position);
+      driver.raceResults += 1;
+      if (position === 1) {
+        driver.wins += 1;
+      }
+      if (position >= 1 && position <= 3) {
+        driver.podiums += 1;
         const driverId = result.Driver.driverId;
         const previous = podiums.get(driverId);
         podiums.set(driverId, {
@@ -76,6 +96,9 @@ export function aggregateHistory(
       .sort((first, second) => (second.points.at(-1) ?? 0) - (first.points.at(-1) ?? 0))
       .slice(0, 5);
   };
+  const driverDetails = [...driverTotals.values()].sort(
+    (first, second) => (second.points.at(-1) ?? 0) - (first.points.at(-1) ?? 0),
+  );
 
   return {
     season,
@@ -84,7 +107,13 @@ export function aggregateHistory(
       raceName: race.raceName,
       date: race.date,
     })),
-    drivers: orderSeries(driverTotals),
+    drivers: driverDetails.slice(0, 5).map(({ id, name, color, points }) => ({
+      id,
+      name,
+      color,
+      points,
+    })),
+    driverDetails,
     constructors: orderSeries(teamTotals),
     podiums: [...podiums.values()].sort((first, second) => second.count - first.count).slice(0, 5),
     latestFastestLap:

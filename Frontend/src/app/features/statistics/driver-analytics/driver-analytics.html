@@ -1,0 +1,256 @@
+<section
+  class="paddock-panel analytics-panel"
+  aria-labelledby="driver-analysis-title"
+>
+  <div class="panel-heading analytics-heading">
+    <div>
+      <p class="eyebrow">Explore os resultados · {{ history().season }}</p>
+      <h2 id="driver-analysis-title">Seu duelo no grid</h2>
+    </div>
+    <span>{{ history().rounds.length }} etapas com resultados</span>
+  </div>
+  <div class="panel-body">
+    <div
+      class="analytics-tabs"
+      role="group"
+      aria-label="Escolher análise de pilotos"
+    >
+      <button
+        type="button"
+        [attr.aria-pressed]="view() === 'comparison'"
+        (click)="changeView('comparison')"
+      >
+        Comparar pilotos
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="view() === 'recent'"
+        (click)="changeView('recent')"
+      >
+        Últimas cinco corridas
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="view() === 'gap'"
+        (click)="changeView('gap')"
+      >
+        Disputa pela liderança
+      </button>
+    </div>
+
+    @if (history().rounds.length === 0 || drivers().length === 0) {
+      <p
+        class="analytics-empty"
+        role="status"
+      >
+        Ainda não há resultados publicados para montar estas análises.
+      </p>
+    } @else {
+      @if (view() !== 'recent') {
+        @if (selection().first; as first) {
+          @if (selection().second; as second) {
+            <div class="driver-selectors">
+              <label for="analysis-driver-a"
+                >Primeiro piloto
+                <select
+                  id="analysis-driver-a"
+                  [ngModel]="first.id"
+                  (ngModelChange)="selectDriver('first', $event)"
+                >
+                  @for (driver of drivers(); track driver.id) {
+                    <option
+                      [value]="driver.id"
+                      [disabled]="driver.id === second.id"
+                    >
+                      {{ driver.name }}
+                    </option>
+                  }
+                </select>
+              </label>
+              <button
+                class="swap-drivers"
+                type="button"
+                (click)="swapDrivers()"
+                aria-label="Trocar a posição dos dois pilotos"
+              >
+                Trocar pilotos
+              </button>
+              <label for="analysis-driver-b"
+                >Segundo piloto
+                <select
+                  id="analysis-driver-b"
+                  [ngModel]="second.id"
+                  (ngModelChange)="selectDriver('second', $event)"
+                >
+                  @for (driver of drivers(); track driver.id) {
+                    <option
+                      [value]="driver.id"
+                      [disabled]="driver.id === first.id"
+                    >
+                      {{ driver.name }}
+                    </option>
+                  }
+                </select>
+              </label>
+            </div>
+
+            @if (view() === 'comparison') {
+              <div
+                class="analysis-table-region"
+                role="region"
+                tabindex="0"
+                aria-label="Indicadores dos dois pilotos selecionados"
+              >
+                <table class="analysis-table">
+                  <caption>
+                    Comparação de
+                    {{
+                      first.name
+                    }}
+                    e
+                    {{
+                      second.name
+                    }}
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Indicador</th>
+                      <th scope="col">
+                        <i
+                          [style.background]="first.color"
+                          aria-hidden="true"
+                        ></i
+                        >{{ first.name }}
+                      </th>
+                      <th scope="col">
+                        <i
+                          [style.background]="second.color"
+                          aria-hidden="true"
+                        ></i
+                        >{{ second.name }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Pontos no campeonato</th>
+                      <td>{{ firstStanding()?.points ?? '—' }}</td>
+                      <td>{{ secondStanding()?.points ?? '—' }}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Pontos nos resultados · GP + sprint</th>
+                      <td>{{ first.points.at(-1) ?? 0 }}</td>
+                      <td>{{ second.points.at(-1) ?? 0 }}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Vitórias em GPs</th>
+                      <td>{{ first.wins }}</td>
+                      <td>{{ second.wins }}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Pódios em GPs</th>
+                      <td>{{ first.podiums }}</td>
+                      <td>{{ second.podiums }}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">GPs com resultado publicado</th>
+                      <td>{{ first.raceResults }}</td>
+                      <td>{{ second.raceResults }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p
+                class="comparison-gap"
+                role="status"
+              >
+                Diferença no campeonato:
+                <strong>{{
+                  championshipGap() === null ? 'indisponível' : championshipGap() + ' pontos'
+                }}</strong>
+              </p>
+              <h3 class="analysis-chart-title">Evolução dos pontos dos dois pilotos</h3>
+              <app-points-chart
+                [series]="comparisonSeries()"
+                [rounds]="history().rounds"
+                title="Pontos acumulados dos pilotos selecionados"
+              />
+              <p class="source-note analysis-note">
+                O gráfico soma pontos dos resultados de GPs e sprints. Ajustes exclusivos do
+                campeonato podem gerar diferenças em relação à classificação. “—” indica que a
+                classificação do piloto não está disponível nesta consulta. Vitórias e pódios
+                consideram somente GPs. Antes da primeira participação, o gráfico usa zero; etapas
+                sem resultado mantêm os pontos acumulados.
+              </p>
+            } @else {
+              <h3 class="analysis-chart-title">Distância para o líder de cada etapa</h3>
+              <app-points-chart
+                [series]="gapSeries()"
+                [rounds]="history().rounds"
+                title="Distância em pontos para o líder de cada etapa"
+              />
+              <p class="source-note analysis-note">
+                A referência é o maior total acumulado nos resultados após cada GP, incluindo a
+                sprint da mesma etapa. Zero significa liderança ou empate; quanto menor a distância,
+                mais próximo do líder. A referência pode mudar de piloto ao longo do campeonato. Não
+                inclui ajustes exclusivos da classificação.
+              </p>
+            }
+          } @else {
+            <p
+              class="analytics-empty"
+              role="status"
+            >
+              São necessários resultados de pelo menos dois pilotos para montar uma comparação.
+            </p>
+          }
+        }
+      } @else {
+        <div class="recent-heading">
+          <h3>Quem está em melhor fase?</h3>
+          <p>Últimas {{ recent().rounds.length }} corridas com resultados publicados.</p>
+        </div>
+        <p class="source-note recent-rounds">
+          Etapas consideradas:
+          @for (round of recent().rounds; track round.round; let last = $last) {
+            R{{ round.round }} · {{ round.raceName }}{{ last ? '.' : '; ' }}
+          }
+        </p>
+        <ol
+          class="recent-ranking"
+          aria-label="Ranking de pontos nas corridas recentes"
+        >
+          @for (driver of recent().drivers; track driver.id; let position = $index) {
+            <li>
+              <span class="recent-position">{{ position + 1 }}</span>
+              <div class="recent-driver">
+                <div>
+                  <strong>{{ driver.name }}</strong
+                  ><span>{{ driver.points }} PTS</span>
+                </div>
+                <div
+                  class="recent-track"
+                  aria-hidden="true"
+                >
+                  <span
+                    [style.width.%]="(driver.points / maximumRecentPoints()) * 100"
+                    [style.background]="driver.color"
+                  ></span>
+                </div>
+              </div>
+            </li>
+          }
+        </ol>
+        <p class="source-note analysis-note">
+          Soma os pontos dos GPs listados e das sprints correspondentes. Com menos de cinco GPs
+          publicados, usa todas as etapas disponíveis. Empates em pontos não representam o critério
+          oficial de desempate do campeonato.
+        </p>
+      }
+      <p class="source-note share-note">
+        A análise e os pilotos selecionados ficam na URL. Copie o endereço da página para
+        compartilhar este recorte.
+      </p>
+    }
+  </div>
+</section>

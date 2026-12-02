@@ -144,6 +144,44 @@
       </div>
     </div>
   }
+  <section
+    class="driver-analytics-section"
+    aria-labelledby="driver-analytics-title"
+  >
+    <div class="paddock-heading">
+      <div>
+        <p class="eyebrow">Explore os resultados</p>
+        <h2 id="driver-analytics-title">Compare pilotos e acompanhe a disputa</h2>
+      </div>
+    </div>
+    @if (historyLoading()) {
+      <div
+        class="paddock-panel empty-panel"
+        role="status"
+      >
+        Carregando resultados de GPs e sprints…
+      </div>
+    } @else if (historyError(); as message) {
+      <div
+        class="paddock-panel empty-panel"
+        role="alert"
+      >
+        <p>{{ message }}</p>
+        <button
+          class="retry-button"
+          type="button"
+          (click)="loadHistory()"
+        >
+          Tentar novamente
+        </button>
+      </div>
+    } @else if (history(); as season) {
+      <app-driver-analytics
+        [history]="season"
+        [standings]="comparisonStandings()"
+      />
+    }
+  </section>
   <p class="paddock-footer">
     Resultados reais e classificação: Jolpica F1 · Sem telemetria simulada
   </p>

@@ -61,6 +61,14 @@ As respostas incluem metadados como `season`, `cached`, `updatedAt` e `servedAt`
 
 Formatos inesperados da Jolpica são rejeitados com **502**. Falhas de transporte podem retornar **503**; indisponibilidade da fonte também pode gerar **502**. Retratos inválidos ou indisponíveis são opcionais e não bloqueiam a classificação. O painel pode responder com dados parciais e informar os recursos indisponíveis.
 
+## Histórico para análises de pilotos
+
+`/history` mantém `drivers` e `constructors` limitados às cinco primeiras séries para os gráficos resumidos. O campo `driverDetails` inclui todos os pilotos presentes nos resultados publicados, inclusive participantes que pontuaram apenas em sprint.
+
+Cada registro contém `id`, `name`, `color`, `points` acumulados e `roundPoints` ganhos por etapa, alinhados a `rounds`. Os pontos incluem o GP e a sprint correspondente. `wins` e `podiums` consideram somente GPs. `raceResults` conta presenças na lista de resultados de GPs, sem garantir que o piloto tenha largado.
+
+Antes da primeira participação, os vetores recebem zeros; etapas posteriores sem resultado preservam o acumulado. O catálogo completo permite comparações livres e análises recentes no frontend sem criar índices fictícios de desempenho.
+
 ## Saúde e erros
 
 `GET /health` informa se a aplicação responde. Não testa a disponibilidade de Jolpica ou OpenF1.

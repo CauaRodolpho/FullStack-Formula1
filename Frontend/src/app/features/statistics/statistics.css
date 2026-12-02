@@ -4,6 +4,13 @@
   gap: 20px;
   align-items: start;
 }
+.driver-analytics-section {
+  margin-top: 32px;
+}
+.driver-analytics-section h2 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+}
 .chart-tabs {
   display: flex;
   gap: 10px;

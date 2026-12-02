@@ -18,7 +18,7 @@ Projeto de portfólio de **Cauã Rodolpho**, com foco em integração de APIs, o
 - **Pilotos:** busca, perfil selecionável e comparação de pontos entre companheiros.
 - **Equipes:** classificação, ficha técnica, pilotos, carros e logos coloridos.
 - **Calendário:** circuitos, programação das sessões, sprints e contagem regressiva.
-- **Estatísticas:** histórico acumulado com resultados de GPs e sprints, gráficos e tabelas de consulta.
+- **Estatísticas:** histórico acumulado, comparação livre entre dois pilotos, ranking das últimas cinco corridas e distância para o líder de cada etapa, com gráficos e tabelas de consulta.
 - **Personalização:** favoritos, fonte, contraste e fuso horário, salvos no navegador.
 - **Navegação:** layout para celular, perfis compartilháveis pela URL e suporte ao teclado.
 
@@ -135,6 +135,16 @@ npm run format:check
 Para aplicar a formatação, use `npm run format`. O GitHub Actions verifica formatação, builds e testes. Os testes cobrem, entre outros casos, respostas externas inválidas, falhas parciais, concorrência, pontos das sprints e seleção do catálogo por temporada. Eles não substituem a revisão no navegador ou a verificação em produção.
 
 ## Decisões técnicas
+
+### Análises de pilotos
+
+Na página de estatísticas, escolha quaisquer dois pilotos com resultados publicados na mesma temporada. A comparação mostra a classificação disponível e os pontos calculados pelos resultados separadamente, além de vitórias, pódios de GPs e evolução de pontos. O botão de troca inverte o duelo; o mesmo piloto não pode ocupar os dois lados.
+
+O ranking recente soma os pontos dos últimos cinco GPs publicados e das sprints correspondentes. A distância para o líder usa o maior acumulado dos resultados **em cada etapa**, incluindo empates; zero indica liderança. As telas explicam a diferença entre pontos calculados e ajustes exclusivos do campeonato.
+
+A seleção pode ser compartilhada pela URL: `/statistics?analysis=comparison&driverA=verstappen&driverB=leclerc`. As outras análises usam `analysis=recent` e `analysis=gap`. As novas análises carregam independentemente do resumo de estatísticas; dados ausentes são indicados na interface.
+
+### Organização e integração
 
 - **Backend intermediário:** reúne as fontes, transforma as respostas e mantém o Angular separado das particularidades dos provedores.
 - **Clientes HTTP separados:** Jolpica e OpenF1 possuem regras próprias de consulta e validação. Fotos indisponíveis não bloqueiam a classificação.

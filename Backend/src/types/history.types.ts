@@ -29,10 +29,18 @@ export interface PointsSeriesDTO {
   points: number[];
 }
 
+export interface DriverHistoryDTO extends PointsSeriesDTO {
+  roundPoints: number[];
+  wins: number;
+  podiums: number;
+  raceResults: number;
+}
+
 export interface HistoryDTO {
   season: string;
   rounds: { round: number; raceName: string; date: string }[];
   drivers: PointsSeriesDTO[];
+  driverDetails: DriverHistoryDTO[];
   constructors: PointsSeriesDTO[];
   podiums: { driverId: string; name: string; count: number; color: string }[];
   latestFastestLap: { driver: string; race: string; time: string } | null;
