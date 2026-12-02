@@ -32,7 +32,7 @@ Projeto de portfólio de **Cauã Rodolpho**, com foco em integração de APIs, o
 | API própria               | Catálogo editorial de equipes e circuitos, organizado por temporada.  |
 | Jolpica F1                | Classificações, calendário e resultados de corridas e sprints.        |
 | OpenF1                    | URLs das fotos dos pilotos.                                           |
-| Vitest + Node Test Runner | Testes do frontend, backend e adaptadores de hospedagem.              |
+| Vitest + Node Test Runner | Testes do frontend, backend e pacote Vercel.                          |
 | Prettier + GitHub Actions | Formatação compartilhada e verificações automatizadas.                |
 | Vercel                    | Frontend estático e API Node no mesmo domínio.                        |
 
@@ -64,7 +64,7 @@ Backend/src/
   config/seasons/     Cadastros editoriais por temporada
   types/              Contratos do backend e das fontes externas
 api/                  Entrada da função Node na Vercel
-hosting/              Adaptadores e testes de hospedagem
+hosting/              Testes do pacote Vercel
 docs/                 Guias e capturas do projeto
 ```
 
@@ -144,7 +144,7 @@ Para aplicar a formatação, use `npm run format`. O GitHub Actions verifica for
 - **Catálogo por temporada:** dados editoriais ficam em arquivos tipados. Um ano sem cadastro retorna 404, sem reaproveitar silenciosamente informações de outra temporada.
 - **Deploy na mesma origem:** a Vercel serve o Angular e encaminha `/api/v1` à função Express. O navegador não depende de um endereço localhost em produção.
 
-O deploy principal está definido em `vercel.json`, com importação pela raiz do repositório. Veja o [guia de publicação na Vercel](docs/DEPLOY_VERCEL.md). O adaptador alternativo de Worker fica em `hosting/worker.ts`; ele não é necessário para publicar na Vercel.
+O deploy está definido em `vercel.json`, com importação pela raiz do repositório. Veja o [guia de publicação na Vercel](docs/DEPLOY_VERCEL.md).
 
 ## Limitações conhecidas
 
@@ -159,6 +159,8 @@ O deploy principal está definido em `vercel.json`, com importação pela raiz d
 ## Autor, contato e créditos
 
 Desenvolvido por **Cauã Rodolpho**.
+
+O desenvolvimento contou com apoio de IA em soluções de testes, integração e consumo de APIs, além de interface, documentação e configuração de deploy.
 
 - [Perfil no GitHub](https://github.com/CauaRodolpho)
 - [Código-fonte](https://github.com/CauaRodolpho/FullStack-Formula1)

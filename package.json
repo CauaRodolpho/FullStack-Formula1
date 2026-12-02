@@ -8,8 +8,6 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build:hosted": "node scripts/build-hosted.mjs",
-    "test:hosted": "node --test hosting/worker.test.mjs",
     "build:vercel": "npm run build --prefix Backend && npm run build:vercel --prefix Frontend",
     "test:vercel": "node --test hosting/vercel.test.mjs"
   },

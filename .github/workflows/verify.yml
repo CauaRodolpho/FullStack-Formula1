@@ -33,12 +33,6 @@ jobs:
         run: npm test
       - if: matrix.project == 'Frontend'
         run: npm test -- --watch=false
-      - if: matrix.project == 'Frontend'
-        working-directory: .
-        run: node scripts/build-hosted.mjs
-      - if: matrix.project == 'Frontend'
-        working-directory: .
-        run: node --test hosting/worker.test.mjs
 
   vercel:
     runs-on: ubuntu-latest

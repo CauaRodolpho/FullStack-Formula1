@@ -13,8 +13,6 @@ out-tsc/
 .angular/
 coverage/
 *.tsbuildinfo
-.publishing/
-site-artifacts/
 .vercel/
 
 # Logs
